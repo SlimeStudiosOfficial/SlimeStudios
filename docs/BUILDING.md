@@ -76,4 +76,4 @@ Some internal source and asset filenames retain names from earlier project versi
 
 MOD Dwarf uses LV2 plug-ins rather than the desktop VST3 format. The portable processing code is in [Source/Engine.h](../Source/Engine.h); [Source/Plugin.cpp](../Source/Plugin.cpp) shows how the desktop plug-in maps the controls, processing and state. An LV2 port needs target-appropriate parameter ports, state handling, a real-time-safe processing wrapper, cross-compilation and testing on the device. A separate controls interface suited to MOD is preferable to the desktop JUCE WebView editor. No MOD Dwarf build or tested LV2 binary is supplied yet.
 
-Ports and contributions are welcome under AGPLv3. Preserve applicable copyright and third-party notices; credit Matt Belcher / Slime Studios for the original project. See [LICENSE](../LICENSE) and [NOTICE](../NOTICE).
+Ports and contributions are welcome under AGPLv3. Preserve applicable copyright and third-party notices; credit Slime Studios for the original project. See [LICENSE](../LICENSE) and [NOTICE](../NOTICE).
