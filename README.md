@@ -2,9 +2,9 @@
 
 **Free, open-source high-gain guitar distortion and cabinet simulation.**
 
-[![Lil Slam2 showcase](docs/lil-slam2-demo.jpg)](https://github.com/matthewcbelcher-cmd/SlimeStudios/raw/refs/heads/main/docs/lil-slam2-showcase.mp4)
+https://github.com/user-attachments/assets/05f192f1-a424-4f84-9d38-157a9225310a
 
-[Watch the showcase video](https://github.com/matthewcbelcher-cmd/SlimeStudios/raw/refs/heads/main/docs/lil-slam2-showcase.mp4)
+[Download the original full-quality MP4](docs/lil-slam2-showcase.mp4)
 
 Created by **Slime Studios** for heavy guitar tones, with a reactive amplifier interface and the Studio Master audio engine.
 
