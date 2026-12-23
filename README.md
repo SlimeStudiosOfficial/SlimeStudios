@@ -12,10 +12,11 @@ Official installers are available on the [Releases page](https://github.com/matt
 |---|---|---|
 | Windows 10/11 (64-bit) | `Lil_Slam2_3.7.5_Windows_x64_VST3_Setup.exe` | VST3 |
 | macOS 11+ (Apple Silicon and Intel) | `Lil_Slam2_3.7.5_macOS_Universal_VST3.pkg` | Universal VST3 |
+| macOS 11+ (Apple Silicon and Intel) | `Lil_Slam2_3.7.5_macOS_Universal_Standalone.zip` | Standalone app, no DAW required |
 
-Run the installer, then rescan VST3 plug-ins in your compatible DAW. Windows installs into the standard system VST3 directory; macOS uses `/Library/Audio/Plug-Ins/VST3`. The Windows installer includes Microsoft runtime prerequisites.
+For the standalone ZIP, extract the app and move it to Applications. No DAW is required. For VST3, run the installer, then rescan VST3 plug-ins in your compatible DAW. Windows installs into the standard system VST3 directory; macOS uses `/Library/Audio/Plug-Ins/VST3`. The Windows installer includes Microsoft runtime prerequisites.
 
-**Signing:** The Windows installer is not Authenticode-signed and the Mac package is not Developer ID-signed or notarized (the plugin has an ad-hoc signature). Operating-system warnings are possible. Verify your download against [SHA256SUMS.txt](SHA256SUMS.txt). GitHub hosting and matching checksums are not a malware safety guarantee. Do not override a warning unless you trust the file and its provenance.
+**Signing:** The Windows installer is not Authenticode-signed and the Mac packages are not Developer ID-signed or notarized (the plugin and standalone app use ad-hoc signatures). Operating-system warnings are possible. Verify your download against [SHA256SUMS.txt](SHA256SUMS.txt). GitHub hosting and matching checksums are not a malware safety guarantee. Do not override a warning unless you trust the file and its provenance.
 
 ## What's in 3.7.5
 
@@ -66,7 +67,7 @@ Installer output: `dist/windows/`.
 bash install-mac.sh
 ```
 
-This builds and installs a standalone application in your user Applications folder, preserving existing presets.
+This builds and installs a standalone application in your user Applications folder, preserving existing presets. To create a distributable Universal standalone app ZIP without installing it, run `bash Packaging/build-mac-standalone.sh`. Output: `dist/standalone-mac/`. The official release workflow builds and attaches the standalone ZIP and its separate SHA-256 checksum.
 
 ### Regression tests (without JUCE)
 

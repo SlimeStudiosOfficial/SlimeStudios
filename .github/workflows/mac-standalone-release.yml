@@ -1,0 +1,31 @@
+name: macOS Universal standalone release
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'v3.7.5' }}
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v3.7.5
+          persist-credentials: false
+      - name: Verify startup timing
+        run: node Tests/SlimeIntroTimingTests.cjs
+      - name: Build, test and package universal standalone app
+        run: bash Packaging/build-mac-standalone.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lil-Slam2-3.7.5-macOS-Universal-Standalone
+          path: dist/standalone-mac/*
+          if-no-files-found: error
+      - name: Attach standalone to the official release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload v3.7.5 dist/standalone-mac/*.zip dist/standalone-mac/*.sha256 --repo "$GITHUB_REPOSITORY"
