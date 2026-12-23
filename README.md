@@ -6,7 +6,7 @@
 
 [Watch the showcase video](https://github.com/matthewcbelcher-cmd/SlimeStudios/raw/refs/heads/main/docs/lil-slam2-showcase.mp4)
 
-Created by **Matt Belcher / Slime Studios** for heavy guitar tones, with a reactive amplifier interface and the Studio Master audio engine.
+Created by **Slime Studios** for heavy guitar tones, with a reactive amplifier interface and the Studio Master audio engine.
 
 ## Downloads
 
@@ -53,4 +53,4 @@ The complete C++ source, JUCE integration, graphics, presets, tests and packagin
 
 ## License
 
-Copyright © 2026 Matt Belcher / Slime Studios. Licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only). Third-party components retain their own licenses; see [NOTICE](NOTICE). Contributions and ports are welcome under the license. Please preserve copyright notices and credit Matt Belcher / Slime Studios.
+Copyright © 2026 Slime Studios. Licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only). Third-party components retain their own licenses; see [NOTICE](NOTICE). Contributions and ports are welcome under the license. Please preserve copyright notices and credit Slime Studios.
