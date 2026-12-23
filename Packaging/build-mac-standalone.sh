@@ -26,7 +26,7 @@ ditto "$APP" "$STAGE/Lil Slam2.app"
 cp LICENSE NOTICE "$STAGE/"
 cat > "$STAGE/Read me.txt" <<'README'
 Lil Slam2 — version 3.7.5
-by Matt Belcher / Slime Studios
+by Slime Studios
 macOS Universal standalone app (Intel and Apple Silicon, macOS 11+)
 
 Move Lil Slam2.app into your Applications folder and open it.

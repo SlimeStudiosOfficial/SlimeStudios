@@ -62,7 +62,7 @@ jobs:
           Copy-Item -Recurse $bundle $stage
           Copy-Item LICENSE, NOTICE $stage
           @'
-          Lil Slam2 3.7.5 — Matt Belcher / Slime Studios
+          Lil Slam2 3.7.5 — Slime Studios
           Windows 10/11 x64 VST3 plug-in
           
           Extract the entire Lil Slam2.vst3 directory to:

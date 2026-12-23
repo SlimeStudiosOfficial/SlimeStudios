@@ -18,7 +18,8 @@ Created by **Slime Studios** for heavy guitar tones, with a reactive amplifier i
 | macOS 11+ (Intel & Apple Silicon) | Universal VST3 installer | [Mac VST3 (.pkg)](https://github.com/matthewcbelcher-cmd/SlimeStudios/releases/download/v3.7.5/Lil_Slam2_3.7.5_macOS_Universal_VST3.pkg) |
 | macOS 11+ (Intel & Apple Silicon) | Universal standalone app | [Standalone ZIP](https://github.com/matthewcbelcher-cmd/SlimeStudios/releases/download/v3.7.5/Lil_Slam2_3.7.5_macOS_Universal_Standalone.zip) |
 | Windows 10/11 x64 | Manual VST3 bundle | [Manual ZIP](https://github.com/matthewcbelcher-cmd/SlimeStudios/releases/download/v3.7.5/Lil_Slam2_3.7.5_Windows_x64_VST3_Manual.zip) |
-| Developers | Complete v3.7.5 source | [Source ZIP](https://github.com/matthewcbelcher-cmd/SlimeStudios/archive/refs/tags/v3.7.5.zip) |
+| Developers | Current complete source | [Source ZIP](https://github.com/matthewcbelcher-cmd/SlimeStudios/archive/refs/heads/main.zip) |
+| Developers | Original v3.7.5 release snapshot | [Tagged source ZIP](https://github.com/matthewcbelcher-cmd/SlimeStudios/archive/refs/tags/v3.7.5.zip) |
 
 Use the installers for the simplest setup. Rescan VST3 plug-ins in your DAW afterward. The macOS standalone application runs without a DAW; extract it and move it to Applications.
 
