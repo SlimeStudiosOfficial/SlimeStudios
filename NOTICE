@@ -1,5 +1,5 @@
 Lil Slam2 3.7.5
-Copyright (C) 2026 Matt Belcher / Slime Studios
+Copyright (C) 2026 Slime Studios
 
 The original Lil Slam2 project is distributed under the GNU Affero General
 Public License, version 3 (AGPL-3.0-only). See LICENSE for the complete terms.
@@ -20,5 +20,4 @@ Slime Studios. Their terms apply separately:
 https://learn.microsoft.com/en-us/microsoft-edge/webview2/
 https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist
 
-The plugin was originally authored and developed by Matt Belcher / Slime
-Studios. Preserve applicable copyright and license notices when redistributing.
+The plugin was originally authored and developed by Slime Studios. Preserve applicable copyright and license notices when redistributing.
