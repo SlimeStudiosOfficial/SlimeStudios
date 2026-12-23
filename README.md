@@ -1,94 +1,56 @@
-# Slime Studios — Lil Slam2
+# Lil Slam2 — Slime Studios
 
-**Created by Matt Belcher / Slime Studios**
+**Free, open-source high-gain guitar distortion and cabinet simulation.**
 
-Lil Slam2 is a high-gain guitar distortion and cabinet simulation effect for tight, heavy guitar tones. Its original Studio Master audio engine is paired with a reactive black, purple and slime-green amplifier interface.
+[![Lil Slam2 showcase](docs/lil-slam2-demo.jpg)](https://github.com/matthewcbelcher-cmd/SlimeStudios/raw/refs/heads/main/docs/lil-slam2-showcase.mp4)
 
-## Download Lil Slam2 3.7.5
+[Watch the showcase video](https://github.com/matthewcbelcher-cmd/SlimeStudios/raw/refs/heads/main/docs/lil-slam2-showcase.mp4)
 
-Official installers are available on the [Releases page](https://github.com/matthewcbelcher-cmd/SlimeStudios/releases).
+Created by **Matt Belcher / Slime Studios** for heavy guitar tones, with a reactive amplifier interface and the Studio Master audio engine.
 
-| Platform | Download file | Plug-in format |
+## Downloads
+
+**[Download Lil Slam2 v3.7.5](https://github.com/matthewcbelcher-cmd/SlimeStudios/releases/tag/v3.7.5)**
+
+| Platform | Format | Download |
 |---|---|---|
-| Windows 10/11 (64-bit) | `Lil_Slam2_3.7.5_Windows_x64_VST3_Setup.exe` | VST3 |
-| macOS 11+ (Apple Silicon and Intel) | `Lil_Slam2_3.7.5_macOS_Universal_VST3.pkg` | Universal VST3 |
-| macOS 11+ (Apple Silicon and Intel) | `Lil_Slam2_3.7.5_macOS_Universal_Standalone.zip` | Standalone app, no DAW required |
+| Windows 10/11 x64 | VST3 installer | [Windows installer (.exe)](https://github.com/matthewcbelcher-cmd/SlimeStudios/releases/download/v3.7.5/Lil_Slam2_3.7.5_Windows_x64_VST3_Setup.exe) |
+| macOS 11+ (Intel & Apple Silicon) | Universal VST3 installer | [Mac VST3 (.pkg)](https://github.com/matthewcbelcher-cmd/SlimeStudios/releases/download/v3.7.5/Lil_Slam2_3.7.5_macOS_Universal_VST3.pkg) |
+| macOS 11+ (Intel & Apple Silicon) | Universal standalone app | [Standalone ZIP (when listed)](https://github.com/matthewcbelcher-cmd/SlimeStudios/releases/tag/v3.7.5) |
+| Windows 10/11 x64 | Manual VST3 bundle | [Manual ZIP (when listed)](https://github.com/matthewcbelcher-cmd/SlimeStudios/releases/tag/v3.7.5) |
+| Developers | Complete v3.7.5 source | [Source ZIP](https://github.com/matthewcbelcher-cmd/SlimeStudios/archive/refs/tags/v3.7.5.zip) |
 
-For the standalone ZIP, extract the app and move it to Applications. No DAW is required. For VST3, run the installer, then rescan VST3 plug-ins in your compatible DAW. Windows installs into the standard system VST3 directory; macOS uses `/Library/Audio/Plug-Ins/VST3`. The Windows installer includes Microsoft runtime prerequisites.
+Use the installers for the simplest setup. Rescan VST3 plug-ins in your DAW afterward. The macOS standalone application runs without a DAW; extract it and move it to Applications.
 
-**Signing:** The Windows installer is not Authenticode-signed and the Mac packages are not Developer ID-signed or notarized (the plugin and standalone app use ad-hoc signatures). Operating-system warnings are possible. Verify your download against [SHA256SUMS.txt](SHA256SUMS.txt). GitHub hosting and matching checksums are not a malware safety guarantee. Do not override a warning unless you trust the file and its provenance.
+### Download verification
 
-## What's in 3.7.5
+The release includes SHA-256 checksums for the downloads. The Windows installer is not Authenticode-signed; the macOS packages are not Developer ID-signed or notarized (Mac binaries have ad-hoc signatures). Operating-system warnings are therefore possible. Check your download against the published checksum and verify its provenance before opening. Matching checksums do not certify that software is safe.
 
-- High-gain distortion, always-on cabinet simulation, EQ, Boost, Bite, Gate, Scream, input/output metering and tuner.
-- Approved original middle-tube animation, enhanced slime and velvet, and clean logo glow.
-- Three-second Slime Studios opening: 2.5 seconds stationary, then a half-second fade.
-- Same protected DSP and native plug-in identifiers as the approved version.
+- [Release checksums](https://github.com/matthewcbelcher-cmd/SlimeStudios/releases/tag/v3.7.5)
+- [Public build and validation history](https://github.com/matthewcbelcher-cmd/SlimeStudios/actions)
+- [Installation, source builds and testing](docs/BUILDING.md)
 
-## Source code
+## Features
 
-This repository contains the complete current application's buildable source and artwork, including:
+- High-gain distortion, cabinet simulation, EQ, presence, Scream, Boost, Bite and Gate.
+- Input/output signal meters, guitar tuner and preset management.
+- Reactive purple tube lighting, green slime and velvet textures.
+- Three-second Slime Studios startup animation.
 
-- [Source/Engine.h](Source/Engine.h) — original DSP/audio core (standard C++17).
-- [Source/Plugin.cpp](Source/Plugin.cpp) — JUCE audio processor, parameters and host integration.
-- [Source/ChugEditor.h](Source/ChugEditor.h) and [Assets/](Assets/) — editor, GUI and graphics.
-- [CMakeLists.txt](CMakeLists.txt) — build configuration, pinning JUCE 8.0.6.
-- [Packaging/](Packaging/) — native installer build scripts.
-- [Tests/](Tests/) — DSP, integrity, and visual regression tests.
-- [Presets/](Presets/) — factory reference preset.
+## Source code and ports
 
-The protected audio sources are byte-identical to the approved release; the six original checksums are in [PROTECTED-AUDIO-SHA256.txt](PROTECTED-AUDIO-SHA256.txt).
+The complete C++ source, JUCE integration, graphics, presets, tests and packaging scripts are here. The [release tag](https://github.com/matthewcbelcher-cmd/SlimeStudios/tree/v3.7.5) identifies the source used for v3.7.5.
 
-## Build from source
+| Path | Purpose |
+|---|---|
+| [Source/Engine.h](Source/Engine.h) | Audio DSP engine (portable C++17) |
+| [Source/Plugin.cpp](Source/Plugin.cpp) | JUCE processor, parameters and host integration |
+| [Source/ChugEditor.h](Source/ChugEditor.h), [Assets/](Assets/) | User interface and artwork |
+| [CMakeLists.txt](CMakeLists.txt), [Packaging/](Packaging/) | Build and packaging |
+| [Tests/](Tests/), [Presets/](Presets/) | Regression tests and factory reference preset |
 
-Requirements: CMake 3.22 or later, C++17 compiler, Python 3, Git and internet access to fetch pinned dependencies. For Windows, use Visual Studio 2022 with C++ tooling, NuGet, and Inno Setup 6.3+. For macOS, use Xcode or Command Line Tools. JUCE is fetched at tag 8.0.6; a local checkout can also be supplied with `-DJUCE_PATH=/path/to/JUCE`.
-
-### macOS Universal VST3 package
-
-```sh
-bash Packaging/build-mac-vst3.sh
-```
-
-Installer output: `dist/mac/`.
-
-### Windows x64 VST3 installer
-
-From a Visual Studio-compatible PowerShell:
-
-```powershell
-.\Packaging\build-windows-vst3.ps1
-```
-
-Installer output: `dist/windows/`.
-
-### Standalone macOS application
-
-```sh
-bash install-mac.sh
-```
-
-This builds and installs a standalone application in your user Applications folder, preserving existing presets. To create a distributable Universal standalone app ZIP without installing it, run `bash Packaging/build-mac-standalone.sh`. Output: `dist/standalone-mac/`. The official release workflow builds and attaches the standalone ZIP and its separate SHA-256 checksum.
-
-### Regression tests (without JUCE)
-
-```sh
-cmake -S . -B build-tests -DBUILD_PLUGIN=OFF -DCMAKE_BUILD_TYPE=Release
-cmake --build build-tests --parallel
-ctest --test-dir build-tests --output-on-failure
-python3 Tools/VerifyProtected.py
-node Tests/SlimeIntroTimingTests.cjs
-```
-
-The official macOS and Windows builds passed 19 C++ regression tests and native headless pluginval strictness level 5. The startup timing test also passed. These results are not a certification of all hosts or configurations.
-
-## MOD Dwarf and other Linux ports
-
-Ports and contributions are welcome! The MOD Dwarf uses LV2 plug-ins, rather than the desktop VST3 packages. Start with the portable C++ DSP engine in `Source/Engine.h`, then wrap its parameters, state, latency and processing in an LV2 plug-in suited to the target's architecture and real-time constraints. The JUCE WebView desktop interface is not required to reuse the DSP; a device-appropriate control UI can be built separately. MOD Dwarf/LV2 is not yet implemented or tested in this release.
-
-Please credit **Matt Belcher / Slime Studios** as the original developer, preserve applicable notices, and comply with the license for any distributed port.
+**MOD Dwarf / LV2:** Ports are welcome. Start with the C++ engine in `Source/Engine.h` and implement the target platform's LV2 wrapper and controls. MOD Dwarf is not an officially tested or supported platform yet. See the [developer notes](docs/BUILDING.md#mod-dwarf-and-linux-ports).
 
 ## License
 
-Copyright (C) 2026 Matt Belcher / Slime Studios.
-
-The Lil Slam2 project is licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only). Third-party components have their own licenses; see [NOTICE](NOTICE). There is no warranty. Contributions and modifications are welcome under the license.
+Copyright © 2026 Matt Belcher / Slime Studios. Licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only). Third-party components retain their own licenses; see [NOTICE](NOTICE). Contributions and ports are welcome under the license. Please preserve copyright notices and credit Matt Belcher / Slime Studios.
