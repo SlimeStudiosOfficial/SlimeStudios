@@ -1,0 +1,10 @@
+build*/
+dist/
+nuget/
+Packaging/dependencies/
+JUCE/
+.DS_Store
+__pycache__/
+*.user
+*.pdb
+PORTABLE-TEST-RESULTS.txt

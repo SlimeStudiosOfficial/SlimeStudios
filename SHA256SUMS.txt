@@ -1,0 +1,2 @@
+61844b7c65b970a741b223d65b538160d4317f9ad399a6ebdfad5a5e5629d253  Lil_Slam2_3.7.5_Windows_x64_VST3_Setup.exe
+16b1a3dee2f4b06b7a246d09a74e323f8af0046af6a0d61cc0dd646822087be2  Lil_Slam2_3.7.5_macOS_Universal_VST3.pkg

@@ -1,0 +1,17 @@
+#include "../Source/Engine.h"
+#include "V110Engine.h"
+#include <iostream>
+#include <stdexcept>
+using namespace death;
+void check(bool b,const char* m){if(!b)throw std::runtime_error(m);}
+template<class S> S preset(int p){S s;s.preamp=false;s.cab=true;s.gate=true;s.gain=.55+.2*p;s.scream=.35*p;s.boost=p>0;s.bite=p==2;s.bass=3*p;s.mid=-2*p;s.treble=4*p;s.presence=.5+.2*p;s.volume=.75;s.output=-12;return s;}
+double response(double fs,double hz){ToneMasterVoicing v;v.prepare(fs);double xx=0,yy=0;for(int i=0;i<int(fs*.3);++i){double x=std::sin(2*pi*hz*i/fs),y=v.run(x);if(i>=int(fs*.15)){xx+=x*x;yy+=y*y;}}return 10*std::log10(yy/xx);}
+double baselineResponse(double fs,double hz){ToneMasterVoicing v;v.prepare(fs);v.edge.set(Biquad::Peak,fs,3600,1.15,-3.0);double xx=0,yy=0;for(int i=0;i<int(fs*.3);++i){double x=std::sin(2*pi*hz*i/fs),y=v.run(x);if(i>=int(fs*.15)){xx+=x*x;yy+=y*y;}}return 10*std::log10(yy/xx);}
+int main(){try{int cases=0;for(double fs:{44100.,48000.,96000.,192000.}){
+ for(double hz:{60.,80.,100.,135.,180.,210.,250.})check(std::abs(response(fs,hz)-baselineResponse(fs,hz))<.01,"1.2.1 bass response changed");
+ for(double hz:{2000.,2400.,2800.,3200.}){double delta=response(fs,hz)-baselineResponse(fs,hz);check(delta>.25&&delta<1.,"attack refinement outside safe bounds");}
+ check(response(fs,100)>4 && response(fs,100)<5,"bass punch regression");check(response(fs,1000)>-.5 && response(fs,1500)>-1.,"midrange/attack lost");check(response(fs,2400)>-2.5 && response(fs,3600)>-4. && response(fs,3600)<-2.,"bite/fizz balance regression");
+ for(int p=0;p<3;++p){auto s=preset<Settings>(p);auto q=preset<v110::Settings>(p);Engine a,legacy;v110::Engine old;a.prepare(fs,s,true);legacy.prepare(fs,s);old.prepare(fs,q);double delta=0,up=0,pk=0,legacyDiff=0,phase=0;int lim=0;for(int i=0;i<int(fs*.4);++i){double t=i/fs,l=std::fmod(t,.11),freq=(int(t/.11)%2)?73.416:82.407;phase+=2*pi*freq/fs;double x=0;for(int k=1;k<=14;++k)x+=std::sin(k*phase+.12*k*k)*std::exp(-.22*k-l*k*.75);x*=.06*(1-std::exp(-l/.0015))*std::exp(-l/.065);if(i==int(fs*.2)){s.gain=q.gain=.96;s.treble=q.treble=9;a.settings(s);legacy.settings(s);old.settings(q);}double y=a.run(x),z=old.run(x),w=legacy.run(x);check(std::isfinite(y)&&std::abs(y)<=.950000001,"output invalid");delta=std::max(delta,std::abs(y-z));up=std::max(up,std::abs(a.preVoicingOutput-old.preVoicingOutput));legacyDiff=std::max(legacyDiff,std::abs(w-z));check(a.gateLatched==old.gateLatched,"gate changed");pk=std::max(pk,std::abs(y));lim+=a.limiterGain<.999;}
+ check(up==0&&legacyDiff==0,"original upstream or regression path altered");check(delta>1e-5,"new voicing not engaged");check(lim==0,"ordinary level limiter engaged");std::cout<<fs<<" preset "<<p<<" upstream error "<<up<<" old path error "<<legacyDiff<<" peak "<<pk<<" limited samples "<<lim<<'\n';++cases;}
+ Settings s=preset<Settings>(2);s.input=18;s.output=6;s.volume=1;s.gain=1;s.bass=s.mid=s.treble=16;s.presence=1;Engine a;a.prepare(fs,s,true);for(int i=0;i<4096;++i)check(a.run(0)==0,"silence not zero");for(int i=0;i<int(fs*.25);++i){if(i%512==0){s.bass=(i/512)%2?16:-16;s.treble=-s.bass;a.settings(s);}double y=a.run(.8*std::sin(2*pi*82.4*i/fs));check(std::isfinite(y)&&std::abs(y)<=.950000001,"extreme settings protection failed");}++cases;
+ }std::cout<<cases<<" live-path preset/sample-rate/stress cases passed\n";return 0;}catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

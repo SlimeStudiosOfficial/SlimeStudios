@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<CHUGZILLA_PRESET version="1" input="0.0" gain="0.9" boostGain="0.65" bass="4.0" mid="-4.0" treble="5.0" presence="0.8" depth="0.45" volume="0.85" output="-18.0" gateThreshold="-60.0" boost="1.0" bite="1.0" contour="0.0" preamp="0.0" cab="1.0" gate="1.0" scream="0.6" />

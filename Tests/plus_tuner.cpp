@@ -1,0 +1,4 @@
+#include "PlusTuner.h"
+#include <cassert>
+#include <iostream>
+int main(){for(double rate:{44100.,48000.,96000.,192000.})for(double hz:{41.2034,55.,61.7354,82.4069,110.,146.832,196.,246.942,329.628,440.,659.255}){vtplus::Tuner t;t.prepare(rate);double estimate=0;float data[128];bool got=false;for(int i=0;i<int(rate*.4);i+=128){for(int j=0;j<128;++j){double z=2*3.141592653589793*hz*(i+j)/rate;data[j]=float(.12*sin(z)+.07*sin(2*z)+.035*sin(3*z));}t.push(data,128);if(t.read(estimate)){got=true;break;}}double cents=1200*std::log2(estimate/hz);if(!got||!std::isfinite(cents)||std::abs(cents)>8){std::cerr<<rate<<" "<<hz<<" "<<estimate<<" "<<cents<<"\n";return 1;}}vtplus::Tuner t;t.prepare(48000);float zero[128]={};double f=-1;for(int i=0;i<100;++i){t.push(zero,128);if(t.read(f))break;}if(f!=0){std::cerr<<"Silence failed\n";return 1;}std::cout<<"44 harmonic note / sample rate cases and silence passed\n";}
