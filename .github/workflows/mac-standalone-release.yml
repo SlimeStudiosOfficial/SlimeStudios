@@ -3,12 +3,15 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mac-standalone-release.yml']
 permissions:
   contents: write
 jobs:
   build:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'v3.7.5' }}
-    runs-on: macos-15
+    if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'v3.7.5' }}
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
