@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 [[ "$(uname -s)" == Darwin ]] || { echo "Run on a Mac or macOS CI runner"; exit 1; }
-VERSION=3.7.5
+VERSION=3.7.6
 BUILD="$PWD/build-vst3-mac"
 DIST="$PWD/dist/mac"
 shasum -a 256 -c PROTECTED-AUDIO-SHA256.txt
@@ -12,12 +12,12 @@ ctest --test-dir "$BUILD" -C Release --output-on-failure
 PLUGIN="$BUILD/LilSlam2App_artefacts/Release/VST3/Lil Slam2.vst3"
 BIN="$PLUGIN/Contents/MacOS/Lil Slam2"
 test -f "$BIN"
-lipo "$BIN" -verify_arch arm64 x86_64
+lipo -verify_arch arm64 x86_64 "$BIN"
 codesign --force --sign "${MAC_APP_SIGN_IDENTITY:--}" --timestamp=none "$PLUGIN"
 codesign --verify --deep --strict "$PLUGIN"
 mkdir -p "$DIST"
 # The package contains only the plug-in bundle, in the standard system VST3 path.
-PKG="$DIST/Lil_Slam2_3.7.5_macOS_Universal_VST3.pkg"
+PKG="$DIST/Lil_Slam2_3.7.6_macOS_Universal_VST3.pkg"
 ARGS=(--component "$PLUGIN" --identifier com.independentaudio.lilslam2.vst3.pkg --version "$VERSION" --install-location /Library/Audio/Plug-Ins/VST3)
 if [[ -n "${MAC_INSTALLER_SIGN_IDENTITY:-}" ]]; then ARGS+=(--sign "$MAC_INSTALLER_SIGN_IDENTITY"); fi
 pkgbuild "${ARGS[@]}" "$PKG"

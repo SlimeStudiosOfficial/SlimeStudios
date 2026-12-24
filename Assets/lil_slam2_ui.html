@@ -708,9 +708,20 @@
         if (isTunerIn) {
           dr = r; dg = g; db = b;
         } else if (isPresetIn) {
-          dr = Math.min(r * 0.22, 16);
-          dg = Math.min(g * 0.22, 15);
-          db = Math.min(b * 0.26, 22);
+          // Remove the old preset name baked into the chassis. Interpolate the
+          // clean glass above and below the lettering instead of dimming it.
+          // The feathered interior mask leaves the original bevel untouched.
+          const erase = smooth01(.776,.782,u) * (1-smooth01(.898,.903,u)) *
+                        smooth01(.200,.207,v) * (1-smooth01(.241,.245,v));
+          const top = (Math.round(.200 * OUT_H) * OUT_W + x) * 4;
+          const bottom = (Math.round(.245 * OUT_H) * OUT_W + x) * 4;
+          const t = Math.max(0,Math.min(1,(v-.200)/.045));
+          const cleanR = s[top] + (s[bottom]-s[top])*t;
+          const cleanG = s[top+1] + (s[bottom+1]-s[top+1])*t;
+          const cleanB = s[top+2] + (s[bottom+2]-s[top+2])*t;
+          dr = Math.min((r*(1-erase) + cleanR*erase) * 0.22, 16);
+          dg = Math.min((g*(1-erase) + cleanG*erase) * 0.22, 15);
+          db = Math.min((b*(1-erase) + cleanB*erase) * 0.26, 22);
         } else if (isLedDot) {
           if (redExcess > 20 || purpleExcess > 16 || luma > 95) {
             dr = 22; dg = 17; db = 22;

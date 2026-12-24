@@ -33,6 +33,6 @@ $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6/ISCC.exe'
 if (-not (Test-Path $iscc)) { throw 'Install Inno Setup 6.3+ before building' }
 & $iscc 'Packaging/LilSlam2.iss'
 Check-Exit 'Windows installer'
-$setup = 'dist/windows/Lil_Slam2_3.7.5_Windows_x64_VST3_Setup.exe'
+$setup = 'dist/windows/Lil_Slam2_3.7.6_Windows_x64_VST3_Setup.exe'
 if (-not (Test-Path $setup -PathType Leaf)) { throw 'Installer missing' }
 (Get-FileHash $setup -Algorithm SHA256).Hash.ToLower() + '  ' + (Split-Path $setup -Leaf) | Set-Content dist/windows/SHA256.txt
