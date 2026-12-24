@@ -56,4 +56,8 @@ The complete C++ source, JUCE integration, graphics, presets, tests and packagin
 
 Copyright © 2026 Slime Studios. Licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only). Third-party components retain their own licenses; see [NOTICE](NOTICE). Contributions and ports are welcome under the license. Please preserve copyright notices and credit Slime Studios.
 
+## Official and Unofficial Releases
+
+Forks, modifications and community contributions are welcome. Modified releases should be clearly identified as unofficial and must not imply endorsement by Slime Studios. Please retain the original project credits and applicable license notices.
+
 *Lil Slam2 was developed with AI assistance.*
