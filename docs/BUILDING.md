@@ -1,11 +1,11 @@
 # Building and installing Lil Slam2
 
-Lil Slam2 v3.7.5 is a C++17 audio plug-in built with JUCE 8.0.6. Build the tagged release to match the published release version:
+Lil Slam2 v3.7.6 is a C++17 audio plug-in built with JUCE 8.0.6. Build the tagged release to match the published release version:
 
 ```sh
 git clone https://github.com/matthewcbelcher-cmd/SlimeStudios.git
 cd SlimeStudios
-git checkout v3.7.5
+git checkout v3.7.6
 ```
 
 Requirements: CMake 3.22+, C++17 compiler, Git, Python 3, Node.js for the startup timing test and internet access for dependencies. JUCE is pinned to 8.0.6; use `-DJUCE_PATH=/path/to/JUCE` for an existing checkout.
@@ -22,12 +22,12 @@ Compare the SHA-256 output to the release's `SHA256SUMS.txt` (installer files) o
 
 Windows PowerShell:
 ```powershell
-Get-FileHash -Algorithm SHA256 "Lil_Slam2_3.7.5_Windows_x64_VST3_Setup.exe"
+Get-FileHash -Algorithm SHA256 "Lil_Slam2_3.7.6_Windows_x64_VST3_Setup.exe"
 ```
 
 macOS Terminal:
 ```sh
-shasum -a 256 Lil_Slam2_3.7.5_macOS_Universal_VST3.pkg
+shasum -a 256 Lil_Slam2_3.7.6_macOS_Universal_VST3.pkg
 ```
 
 The Windows installer is unsigned. The Mac binaries use ad-hoc signing but the installer and app are not Developer ID-signed or notarized. A checksum detects changed bytes compared to the published file; it is not a malware scan or a certificate of safety.
@@ -68,7 +68,7 @@ python3 Tools/VerifyProtected.py
 node Tests/SlimeIntroTimingTests.cjs
 ```
 
-The original Windows and macOS v3.7.5 release builds passed 19 C++ regression tests, native headless pluginval strictness level 5 and startup timing tests. These are not a guarantee of compatibility with every DAW or system. Public builds are tracked in [GitHub Actions](https://github.com/matthewcbelcher-cmd/SlimeStudios/actions). Rebuilds need not be byte-identical to the original installers.
+The Windows and macOS v3.7.6 release builds are required to pass 19 C++ regression tests, native headless pluginval strictness level 5 and startup timing tests before publication. These are not a guarantee of compatibility with every DAW or system. Public builds are tracked in [GitHub Actions](https://github.com/matthewcbelcher-cmd/SlimeStudios/actions). Rebuilds need not be byte-identical to the original installers.
 
 Some internal source and asset filenames retain names from earlier project versions; those identifiers are intentionally unchanged for compatibility. The original audio-engine file checksums are in [PROTECTED-AUDIO-SHA256.txt](../PROTECTED-AUDIO-SHA256.txt).
 

@@ -1,5 +1,5 @@
 #define AppName "Lil Slam2"
-#define AppVersion "3.7.5"
+#define AppVersion "3.7.6"
 [Setup]
 AppId={{AAB0C037-46E8-4F19-8DB9-8CB0719B5D2A}
 AppName={#AppName}
@@ -15,7 +15,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 UninstallFilesDir={commonappdata}\Independent Audio\Lil Slam2\Uninstall
 OutputDir=..\dist\windows
-OutputBaseFilename=Lil_Slam2_3.7.5_Windows_x64_VST3_Setup
+OutputBaseFilename=Lil_Slam2_3.7.6_Windows_x64_VST3_Setup
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern

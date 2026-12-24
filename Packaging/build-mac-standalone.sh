@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 [[ "$(uname -s)" == Darwin ]] || { echo "Run on macOS"; exit 1; }
-VERSION=3.7.5
+VERSION=3.7.6
 BUILD="$PWD/build-standalone-release"
 DIST="$PWD/dist/standalone-mac"
 python3 Tools/VerifyProtected.py
@@ -25,7 +25,7 @@ mkdir -p "$STAGE"
 ditto "$APP" "$STAGE/Lil Slam2.app"
 cp LICENSE NOTICE "$STAGE/"
 cat > "$STAGE/Read me.txt" <<'README'
-Lil Slam2 — version 3.7.5
+Lil Slam2 — version 3.7.6
 by Slime Studios
 macOS Universal standalone app (Intel and Apple Silicon, macOS 11+)
 
