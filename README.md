@@ -36,6 +36,7 @@ The release includes SHA-256 checksums for the downloads. The Windows installer 
 ## Features
 
 - High-gain distortion, cabinet simulation, EQ, presence, Scream, Boost, Bite and Gate.
+- Built-in cabinet simulation tuned for heavy guitar tones. No external IR files required; custom IR loading is not supported.
 - Input/output signal meters, guitar tuner and preset management.
 - Reactive purple tube lighting, green slime and velvet textures.
 - Three-second Slime Studios startup animation.
