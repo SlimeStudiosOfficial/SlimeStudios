@@ -63,3 +63,22 @@ Copyright © 2026 Slime Studios. Licensed under the [GNU Affero General Public L
 Forks, modifications and community contributions are welcome. Modified releases should be clearly identified as unofficial and must not imply endorsement by Slime Studios. Please retain the original project credits and applicable license notices.
 
 *Lil Slam2 was developed with AI assistance.*
+
+## ⚠️ WARNING: LIL’ SLAM ⚠️
+
+**Please read before chugging.**
+
+Side effects may include:
+
+- Involuntary stank face
+- Sudden onset of neck thickness
+- Forgetting every note above the lowest string
+- Neighbors learning what a breakdown is against their will
+- Spontaneous two-stepping in the kitchen
+- Pig-squealing during work meetings
+
+Do not use Lil’ Slam if you are allergic to fun.
+
+If your chug lasts longer than four hours, congratulations.
+
+*This warning is 100% fake. No doctors were consulted. Well, one was, but he started moshing.*
