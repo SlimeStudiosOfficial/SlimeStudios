@@ -14,7 +14,9 @@ test -d "$APP"
 PLIST="$APP/Contents/Info.plist"
 EXE="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$PLIST")"
 /usr/libexec/PlistBuddy -c 'Print :NSMicrophoneUsageDescription' "$PLIST" >/dev/null
-lipo -verify_arch arm64 x86_64 "$APP/Contents/MacOS/$EXE"
+ARCHS="$(lipo -archs "$APP/Contents/MacOS/$EXE")"
+echo "Universal binary architectures: $ARCHS"
+[[ " $ARCHS " == *" arm64 "* && " $ARCHS " == *" x86_64 "* ]]
 codesign --force --deep --sign - --timestamp=none "$APP"
 codesign --verify --deep --strict "$APP"
 mkdir -p "$DIST"

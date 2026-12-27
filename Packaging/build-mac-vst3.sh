@@ -12,7 +12,9 @@ ctest --test-dir "$BUILD" -C Release --output-on-failure
 PLUGIN="$BUILD/LilSlam2App_artefacts/Release/VST3/Lil Slam2.vst3"
 BIN="$PLUGIN/Contents/MacOS/Lil Slam2"
 test -f "$BIN"
-lipo -verify_arch arm64 x86_64 "$BIN"
+ARCHS="$(lipo -archs "$BIN")"
+echo "Universal binary architectures: $ARCHS"
+[[ " $ARCHS " == *" arm64 "* && " $ARCHS " == *" x86_64 "* ]]
 codesign --force --sign "${MAC_APP_SIGN_IDENTITY:--}" --timestamp=none "$PLUGIN"
 codesign --verify --deep --strict "$PLUGIN"
 mkdir -p "$DIST"
