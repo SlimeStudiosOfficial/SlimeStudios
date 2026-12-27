@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(LilSlam2 VERSION 3.7.6 LANGUAGES C CXX)
+project(LilSlam2 VERSION 3.8.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -13,6 +13,8 @@ set(LIL_SLAM2_FORMATS "Standalone;VST3" CACHE STRING "JUCE targets to build")
 set(JUCE_PATH "" CACHE PATH "Optional local JUCE source directory")
 
 enable_testing()
+option(LILSLAM_PERF_EXACT "Use the sequential FIR / original tanh fallback" OFF)
+
 
 add_executable(death_dsp_tests Tests/EngineTests.cpp)
 add_test(NAME dsp COMMAND death_dsp_tests)
@@ -216,7 +218,7 @@ if(BUILD_PLUGIN)
       Assets/pipes_07.webp
   )
 
-  # Use the original processor; only fix product branding in a generated copy.
+  # Use the official optimized processor; preserve the original plug-in identity.
   file(READ "${CMAKE_CURRENT_SOURCE_DIR}/Source/Plugin.cpp" LIL_SLAM2_PROCESSOR)
   string(REPLACE [[return "CHUGZILLA Winter Rampage";]] [[return "Lil Slam2";]]
     LIL_SLAM2_PROCESSOR "${LIL_SLAM2_PROCESSOR}")
@@ -237,6 +239,15 @@ if(BUILD_PLUGIN)
       $<$<PLATFORM_ID:Windows>:JUCE_USE_WIN_WEBVIEW2_WITH_STATIC_LINKING=1>
   )
 
+  # Preserve predictable floating-point behavior; never use fast-math.
+  if(MSVC)
+    target_compile_options(LilSlam2App PRIVATE /fp:strict)
+  elseif(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+    target_compile_options(LilSlam2App PRIVATE -ffp-contract=off -fno-fast-math)
+  endif()
+  if(LILSLAM_PERF_EXACT)
+    target_compile_definitions(LilSlam2App PRIVATE LILSLAM_PERF_EXACT=1)
+  endif()
   target_link_libraries(LilSlam2App
     PRIVATE
       PureArtwork
@@ -248,3 +259,26 @@ if(BUILD_PLUGIN)
       juce::juce_recommended_lto_flags
   )
 endif()
+
+add_executable(performance_combined Tests/PerformanceTests.cpp)
+add_executable(performance_exact Tests/PerformanceTests.cpp)
+add_test(NAME performance_combined COMMAND performance_combined)
+add_test(NAME performance_exact COMMAND performance_exact)
+foreach(target IN ITEMS performance_combined performance_exact)
+  target_include_directories(${target} PRIVATE Source)
+  if(MSVC)
+    target_compile_options(${target} PRIVATE /fp:strict)
+  elseif(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+    target_compile_options(${target} PRIVATE -ffp-contract=off -fno-fast-math)
+  endif()
+endforeach()
+target_compile_definitions(performance_exact PRIVATE LILSLAM_PERF_EXACT=1)
+
+add_executable(release_defaults_tests Tests/ReleaseDefaultsTests.cpp)
+target_include_directories(release_defaults_tests PRIVATE Source)
+if(MSVC)
+  target_compile_options(release_defaults_tests PRIVATE /fp:strict)
+elseif(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+  target_compile_options(release_defaults_tests PRIVATE -ffp-contract=off -fno-fast-math)
+endif()
+add_test(NAME release_defaults COMMAND release_defaults_tests)

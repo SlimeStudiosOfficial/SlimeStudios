@@ -10,18 +10,18 @@ Created by **Slime Studios** for heavy guitar tones, with a reactive amplifier i
 
 ## Downloads
 
-v3.7.6 is a visual-only update that removes ghost lettering from the preset display. The original [v3.7.5 release and downloads](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/tag/v3.7.5) remain available.
+v3.8.0 is a full-quality audio processing performance update. The 8× oversampling, cabinet voicing, latency, and original artwork are retained; fresh instances start with centered knobs and no selected preset. Existing projects and saved presets are compatible. The [v3.7.6 release](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/tag/v3.7.6) and [v3.7.5 release](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/tag/v3.7.5) remain available.
 
-**[Download Lil Slam2 v3.7.6](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/tag/v3.7.6)**
+**[Download the latest Lil Slam2 release](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/latest)**
 
 | Platform | Format | Download |
 |---|---|---|
-| Windows 10/11 x64 | VST3 installer | [Windows installer (.exe)](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/download/v3.7.6/Lil_Slam2_3.7.6_Windows_x64_VST3_Setup.exe) |
-| macOS 11+ (Intel & Apple Silicon) | Universal VST3 installer | [Mac VST3 (.pkg)](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/download/v3.7.6/Lil_Slam2_3.7.6_macOS_Universal_VST3.pkg) |
-| macOS 11+ (Intel & Apple Silicon) | Universal standalone app | [Standalone ZIP](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/download/v3.7.6/Lil_Slam2_3.7.6_macOS_Universal_Standalone.zip) |
-| Windows 10/11 x64 | Manual VST3 bundle | [Manual ZIP](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/download/v3.7.6/Lil_Slam2_3.7.6_Windows_x64_VST3_Manual.zip) |
+| Windows 10/11 x64 | VST3 installer | [Windows installer (.exe)](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/download/v3.8.0/Lil_Slam2_3.8.0_Windows_x64_VST3_Setup.exe) |
+| macOS 11+ (Intel & Apple Silicon) | Universal VST3 installer | [Mac VST3 (.pkg)](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/download/v3.8.0/Lil_Slam2_3.8.0_macOS_Universal_VST3.pkg) |
+| macOS 11+ (Intel & Apple Silicon) | Universal standalone app | [Standalone ZIP](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/download/v3.8.0/Lil_Slam2_3.8.0_macOS_Universal_Standalone.zip) |
+| Windows 10/11 x64 | Manual VST3 bundle | [Manual ZIP](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/download/v3.8.0/Lil_Slam2_3.8.0_Windows_x64_VST3_Manual.zip) |
 | Developers | Current complete source | [Source ZIP](https://github.com/SlimeStudiosOfficial/SlimeStudios/archive/refs/heads/main.zip) |
-| Developers | v3.7.6 release snapshot | [Tagged source ZIP](https://github.com/SlimeStudiosOfficial/SlimeStudios/archive/refs/tags/v3.7.6.zip) |
+| Developers | v3.8.0 release snapshot | [Tagged source ZIP](https://github.com/SlimeStudiosOfficial/SlimeStudios/archive/refs/tags/v3.8.0.zip) |
 
 Use the installers for the simplest setup. Rescan VST3 plug-ins in your DAW afterward. The macOS standalone application runs without a DAW; extract it and move it to Applications.
 
@@ -29,7 +29,7 @@ Use the installers for the simplest setup. Rescan VST3 plug-ins in your DAW afte
 
 The release includes SHA-256 checksums for the downloads. The Windows installer is not Authenticode-signed; the macOS packages are not Developer ID-signed or notarized (Mac binaries have ad-hoc signatures). Operating-system warnings are therefore possible. Check your download against the published checksum and verify its provenance before opening. Matching checksums do not certify that software is safe.
 
-- [Release checksums](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/tag/v3.7.6)
+- [Release checksums](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/latest)
 - [Public build and validation history](https://github.com/SlimeStudiosOfficial/SlimeStudios/actions)
 - [Installation, source builds and testing](docs/BUILDING.md)
 
@@ -43,17 +43,21 @@ The release includes SHA-256 checksums for the downloads. The Windows installer 
 
 ## Source code and ports
 
-The complete C++ source, JUCE integration, graphics, presets, tests and packaging scripts are here. The [release tag](https://github.com/SlimeStudiosOfficial/SlimeStudios/tree/v3.7.6) identifies the source used for v3.7.6.
+The complete C++ source, JUCE integration, graphics, presets, tests and packaging scripts are here. The [release tag](https://github.com/SlimeStudiosOfficial/SlimeStudios/tree/v3.8.0) identifies the source used for v3.8.0.
 
 | Path | Purpose |
 |---|---|
-| [Source/Engine.h](Source/Engine.h) | Audio DSP engine (portable C++17) |
+| [Source/Engine.h](Source/Engine.h), [Source/PerformanceEngine.h](Source/PerformanceEngine.h) | Original reference engine and optimized full-quality portable C++17 engine |
 | [Source/Plugin.cpp](Source/Plugin.cpp) | JUCE processor, parameters and host integration |
 | [Source/ChugEditor.h](Source/ChugEditor.h), [Assets/](Assets/) | User interface and artwork |
 | [CMakeLists.txt](CMakeLists.txt), [Packaging/](Packaging/) | Build and packaging |
 | [Tests/](Tests/), [Presets/](Presets/) | Regression tests and factory reference preset |
 
 **MOD Dwarf / LV2:** Ports are welcome. Start with the C++ engine in `Source/Engine.h` and implement the target platform's LV2 wrapper and controls. MOD Dwarf is not an officially tested or supported platform yet. See the [developer notes](docs/BUILDING.md#mod-dwarf-and-linux-ports).
+
+## Community acknowledgment
+
+Thanks to [danimourinho (HLG Audio Labs)](https://github.com/danimourinho/SlimeStudios-MOD) for the MOD/LV2 fork that inspired us to investigate faster processing. The v3.8.0 desktop optimizations were independently implemented from Slime Studios’ original audio engine; no fork code was incorporated.
 
 ## License
 

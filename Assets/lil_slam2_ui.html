@@ -157,16 +157,16 @@
 
   // --- Exact Protected Audio Core Parameters (Source/Plugin.cpp + Source/StartupPreset.h) ---
   const KNOBS = [
-    { id: 'input',         label: 'INPUT LEVEL', x: 0.1890, y: 0.6944, r: 0.0268, min: -24, max: 18,  step: 0.1,   def: 0.0   },
-    { id: 'gain',          label: 'GAIN',        x: 0.2664, y: 0.6944, r: 0.0253, min: 0,   max: 1,   step: 0.001, def: 0.9   },
-    { id: 'scream',        label: 'SCREAM',      x: 0.3326, y: 0.6944, r: 0.0238, min: 0,   max: 1,   step: 0.001, def: 0.6   },
-    { id: 'gateThreshold', label: 'THRESHOLD',   x: 0.4003, y: 0.6918, r: 0.0238, min: -90, max: -20, step: 0.1,   def: -60.0 },
-    { id: 'bass',          label: 'BASS',        x: 0.4665, y: 0.6944, r: 0.0238, min: -16, max: 16,  step: 0.1,   def: 4.0   },
-    { id: 'mid',           label: 'MID',         x: 0.5327, y: 0.6918, r: 0.0238, min: -16, max: 16,  step: 0.1,   def: -4.0  },
-    { id: 'treble',        label: 'TREBLE',      x: 0.5990, y: 0.6918, r: 0.0238, min: -16, max: 16,  step: 0.1,   def: 5.0   },
-    { id: 'presence',      label: 'PRESENCE',    x: 0.6652, y: 0.6944, r: 0.0238, min: 0,   max: 1,   step: 0.001, def: 0.8   },
-    { id: 'volume',        label: 'VOLUME',      x: 0.7329, y: 0.6918, r: 0.0238, min: 0,   max: 1,   step: 0.001, def: 0.85  },
-    { id: 'output',        label: 'OUTPUT LEVEL',x: 0.8103, y: 0.6944, r: 0.0268, min: -30, max: 6,   step: 0.1,   def: -18.0 }
+    { id: 'input',         label: 'INPUT LEVEL', x: 0.1890, y: 0.6944, r: 0.0268, min: -24, max: 18,  step: 0.1,   def: -3.0   },
+    { id: 'gain',          label: 'GAIN',        x: 0.2664, y: 0.6944, r: 0.0253, min: 0,   max: 1,   step: 0.001, def: 0.5   },
+    { id: 'scream',        label: 'SCREAM',      x: 0.3326, y: 0.6944, r: 0.0238, min: 0,   max: 1,   step: 0.001, def: 0.5   },
+    { id: 'gateThreshold', label: 'THRESHOLD',   x: 0.4003, y: 0.6918, r: 0.0238, min: -90, max: -20, step: 0.1,   def: -55.0 },
+    { id: 'bass',          label: 'BASS',        x: 0.4665, y: 0.6944, r: 0.0238, min: -16, max: 16,  step: 0.1,   def: 0.0   },
+    { id: 'mid',           label: 'MID',         x: 0.5327, y: 0.6918, r: 0.0238, min: -16, max: 16,  step: 0.1,   def: 0.0  },
+    { id: 'treble',        label: 'TREBLE',      x: 0.5990, y: 0.6918, r: 0.0238, min: -16, max: 16,  step: 0.1,   def: 0.0   },
+    { id: 'presence',      label: 'PRESENCE',    x: 0.6652, y: 0.6944, r: 0.0238, min: 0,   max: 1,   step: 0.001, def: 0.5   },
+    { id: 'volume',        label: 'VOLUME',      x: 0.7329, y: 0.6918, r: 0.0238, min: 0,   max: 1,   step: 0.001, def: 0.5  },
+    { id: 'output',        label: 'OUTPUT LEVEL',x: 0.8103, y: 0.6944, r: 0.0268, min: -30, max: 6,   step: 0.1,   def: -12.0 }
   ];
 
   const SWITCHES = [
@@ -268,8 +268,8 @@
   params.comp = 0;
 
   const presetState = {
-    list: ['Studio_Master_Reference'],
-    selected: 'Studio_Master_Reference',
+    list: [],
+    selected: '',
     dirty: false,
     status: ''
   };
@@ -1990,7 +1990,7 @@
     glass.addColorStop(.7,'rgba(0,0,0,0)');
     glass.addColorStop(1,'rgba(211,195,241,.045)');
     ctx.fillStyle=glass;roundRectPath(ctx,x+1,y+1,w-2,h-2,3);ctx.fill();
-    const rawName = (presetState.selected || 'STUDIO MASTER').replace(/_/g, ' ').toUpperCase();
+    const rawName = (presetState.selected || 'NO PRESET').replace(/_/g, ' ').toUpperCase();
     const displayName = (presetState.dirty ? '* ' : '') + rawName;
     ctx.fillStyle = '#efe2ff';
     ctx.shadowColor = 'rgba(182, 85, 255, 0.75)';

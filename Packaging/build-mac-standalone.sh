@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 [[ "$(uname -s)" == Darwin ]] || { echo "Run on macOS"; exit 1; }
-VERSION=3.7.6
+VERSION=3.8.0
 BUILD="$PWD/build-standalone-release"
 DIST="$PWD/dist/standalone-mac"
 python3 Tools/VerifyProtected.py
@@ -25,7 +25,7 @@ mkdir -p "$STAGE"
 ditto "$APP" "$STAGE/Lil Slam2.app"
 cp LICENSE NOTICE "$STAGE/"
 cat > "$STAGE/Read me.txt" <<'README'
-Lil Slam2 — version 3.7.6
+Lil Slam2 — version 3.8.0
 by Slime Studios
 macOS Universal standalone app (Intel and Apple Silicon, macOS 11+)
 
@@ -35,7 +35,7 @@ No DAW or VST3 installation is required.
 
 The application is ad-hoc signed, not Developer ID signed or notarized.
 macOS may display a security warning. Verify the download hash before opening.
-Source, license and releases: https://github.com/matthewcbelcher-cmd/SlimeStudios
+Source, license and releases: https://github.com/SlimeStudiosOfficial/SlimeStudios
 README
 ZIP="$DIST/Lil_Slam2_${VERSION}_macOS_Universal_Standalone.zip"
 /usr/bin/ditto -c -k --sequesterRsrc --keepParent "$STAGE" "$ZIP"
