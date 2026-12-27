@@ -1,4 +1,4 @@
-name: Build and publish v3.8.0 audio performance release
+name: Build and publish v3.8.0 — separate Mac jobs
 on:
   push:
     branches: [release/v3.8.0]
@@ -8,86 +8,54 @@ permissions:
   contents: read
 concurrency:
   group: lilslam2-v3.8.0
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   windows:
+    name: Reuse validated Windows installer
     if: ${{ github.ref == 'refs/heads/release/v3.8.0' }}
-    runs-on: windows-2022
-    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: read
     steps:
-      - name: Enable long paths
-        run: git config --global core.longpaths true
-      - uses: actions/checkout@v4
+      - name: Confirm original Windows job and artifact provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          original_run=52037768273
+          original_sha=c6cdba730b20f6c2296c2723ca040d9e0ccd6a0f
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$original_run" --jq .head_sha)" = "$original_sha"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$original_run/jobs" --jq '[.jobs[] | select(.name=="windows" and .conclusion=="success")] | length')" = 1
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$original_run/artifacts" --jq '[.artifacts[] | select(.id==17947621354 and .name=="Lil-Slam2-3.8.0-Windows" and .expired==false)] | length')" = 1
+          echo "Windows build and plug-in validation succeeded before the split."
+      - uses: actions/download-artifact@v4
         with:
-          persist-credentials: false
-      - name: Build, test and package x64 VST3 installer
-        shell: pwsh
+          name: Lil-Slam2-3.8.0-Windows
+          path: release-windows
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: 52037768273
+      - name: Verify reused Windows packages
         run: |
-          $ErrorActionPreference = 'Stop'
-          subst X: "$env:GITHUB_WORKSPACE"
-          if ($LASTEXITCODE) { throw 'Could not map short build path' }
-          Set-Location X:\
-          node Tests/PresetDisplayMaskTests.cjs
-          if ($LASTEXITCODE) { throw 'Preset display regression failed' }
-          node Tests/CenteredStartupTests.cjs
-          if ($LASTEXITCODE) { throw 'Centered startup defaults regression failed' }
-          node Tests/SlimeIntroTimingTests.cjs
-          if ($LASTEXITCODE) { throw 'Startup timing check failed' }
-          & .\Packaging\build-windows-vst3.ps1
-          if ($LASTEXITCODE) { throw 'Native Windows packaging failed' }
-      - name: Validate VST3 with pluginval
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          Invoke-WebRequest -Uri 'https://github.com/Tracktion/pluginval/releases/download/latest_release/pluginval_Windows.zip' -OutFile "$env:RUNNER_TEMP\pluginval.zip"
-          Expand-Archive "$env:RUNNER_TEMP\pluginval.zip" "$env:RUNNER_TEMP\pluginval"
-          $val = Get-ChildItem "$env:RUNNER_TEMP\pluginval" -Recurse -File -Filter 'pluginval.exe' | Select-Object -First 1
-          if (-not $val) { throw 'pluginval.exe not found' }
-          $bundle = 'X:\build-vst3-win\LilSlam2App_artefacts\Release\VST3\Lil Slam2.vst3'
-          $process = Start-Process -FilePath $val.FullName -ArgumentList "--validate-in-process --strictness-level 5 --skip-gui-tests --validate `"$bundle`"" -Wait -PassThru -NoNewWindow
-          if ($process.ExitCode -ne 0) { throw "pluginval failed: $($process.ExitCode)" }
-      - name: Package manual VST3 and verify checksums
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          Set-Location X:\
-          $bundle = 'X:\build-vst3-win\LilSlam2App_artefacts\Release\VST3\Lil Slam2.vst3'
-          $stage = Join-Path $env:RUNNER_TEMP 'manual-vst3'
-          New-Item -ItemType Directory -Force $stage, release-windows | Out-Null
-          Copy-Item -Recurse $bundle $stage
-          Copy-Item LICENSE, NOTICE $stage
-          @'
-          Lil Slam2 3.8.0 — Slime Studios
-          Windows 10/11 x64 VST3 plug-in
-          Extract the entire Lil Slam2.vst3 directory to:
-          C:\Program Files\Common Files\VST3
-          Rescan plug-ins in your DAW.
-          If needed, install Microsoft's official runtime components:
-          https://developer.microsoft.com/en-us/microsoft-edge/webview2/
-          https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist
-          This plug-in is unsigned. Verify the published SHA-256 checksum.
-          Source and license: https://github.com/SlimeStudiosOfficial/SlimeStudios/tree/v3.8.0
-          '@ | Set-Content "$stage\Read me.txt"
-          $zip = 'release-windows\Lil_Slam2_3.8.0_Windows_x64_VST3_Manual.zip'
-          Compress-Archive -Path "$stage\*" -DestinationPath $zip
-          python -c "import zipfile; z=zipfile.ZipFile(r'$zip'); assert z.testzip() is None; assert any(n.replace(chr(92), '/').endswith('Contents/x86_64-win/Lil Slam2.vst3') for n in z.namelist()); print('VST3 ZIP validated')"
-          if ($LASTEXITCODE) { throw 'ZIP validation failed' }
-          $exe = 'dist\windows\Lil_Slam2_3.8.0_Windows_x64_VST3_Setup.exe'
-          if (-not (Test-Path $exe -PathType Leaf)) { throw 'Installer missing' }
-          Copy-Item $exe release-windows\
-          Get-ChildItem release-windows -File | Where-Object { $_.Extension -in '.exe','.zip' } | ForEach-Object {
-            $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
-            "$hash  $($_.Name)" | Set-Content -Encoding ascii "$($_.FullName).sha256"
-          }
+          set -euo pipefail
+          cd release-windows
+          for f in Lil_Slam2_3.8.0_Windows_x64_VST3_Setup.exe Lil_Slam2_3.8.0_Windows_x64_VST3_Manual.zip; do
+            test -s "$f"
+            test -s "$f.sha256"
+            sha256sum -c "$f.sha256"
+          done
+          unzip -tq Lil_Slam2_3.8.0_Windows_x64_VST3_Manual.zip
       - uses: actions/upload-artifact@v4
         with:
           name: Lil-Slam2-3.8.0-Windows
           path: release-windows/*
           if-no-files-found: error
-  macos:
+  macos-vst3:
     if: ${{ github.ref == 'refs/heads/release/v3.8.0' }}
     runs-on: macos-15
-    timeout-minutes: 90
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -108,27 +76,51 @@ jobs:
           test -n "$VAL"
           chmod +x "$VAL"
           "$VAL" --validate-in-process --strictness-level 5 --skip-gui-tests --validate "$PWD/build-vst3-mac/LilSlam2App_artefacts/Release/VST3/Lil Slam2.vst3"
-      - name: Build, test and package Universal standalone
-        run: bash Packaging/build-mac-standalone.sh
-      - name: Verify package and ZIP checksums
+      - name: Verify Universal VST3 package checksum
         run: |
           set -euo pipefail
-          mkdir -p release-macos
+          mkdir -p release-macos-vst3
           (cd dist/mac && shasum -a 256 -c SHA256.txt)
-          (cd dist/standalone-mac && shasum -a 256 -c ./*.sha256)
-          cp dist/mac/Lil_Slam2_3.8.0_macOS_Universal_VST3.pkg release-macos/
-          cp dist/standalone-mac/Lil_Slam2_3.8.0_macOS_Universal_Standalone.zip release-macos/
-          cd release-macos
-          unzip -tq Lil_Slam2_3.8.0_macOS_Universal_Standalone.zip
-          for f in *.pkg *.zip; do shasum -a 256 "$f" > "$f.sha256"; done
+          cp dist/mac/Lil_Slam2_3.8.0_macOS_Universal_VST3.pkg release-macos-vst3/
+          cd release-macos-vst3
+          shasum -a 256 Lil_Slam2_3.8.0_macOS_Universal_VST3.pkg > Lil_Slam2_3.8.0_macOS_Universal_VST3.pkg.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: Lil-Slam2-3.8.0-macOS
-          path: release-macos/*
+          name: Lil-Slam2-3.8.0-macOS-VST3
+          path: release-macos-vst3/*
+          if-no-files-found: error
+  macos-standalone:
+    if: ${{ github.ref == 'refs/heads/release/v3.8.0' }}
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify visual regression and startup timing
+        run: |
+          node Tests/PresetDisplayMaskTests.cjs
+          node Tests/CenteredStartupTests.cjs
+          node Tests/SlimeIntroTimingTests.cjs
+      - name: Build, test and package Universal standalone
+        run: bash Packaging/build-mac-standalone.sh
+      - name: Verify Universal standalone ZIP checksum
+        run: |
+          set -euo pipefail
+          mkdir -p release-macos-standalone
+          (cd dist/standalone-mac && shasum -a 256 -c ./*.sha256)
+          cp dist/standalone-mac/Lil_Slam2_3.8.0_macOS_Universal_Standalone.zip release-macos-standalone/
+          cd release-macos-standalone
+          unzip -tq Lil_Slam2_3.8.0_macOS_Universal_Standalone.zip
+          shasum -a 256 Lil_Slam2_3.8.0_macOS_Universal_Standalone.zip > Lil_Slam2_3.8.0_macOS_Universal_Standalone.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lil-Slam2-3.8.0-macOS-Standalone
+          path: release-macos-standalone/*
           if-no-files-found: error
   publish:
     if: ${{ github.ref == 'refs/heads/release/v3.8.0' }}
-    needs: [windows, macos]
+    needs: [windows, macos-vst3, macos-standalone]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -140,7 +132,11 @@ jobs:
           path: assets
       - uses: actions/download-artifact@v4
         with:
-          name: Lil-Slam2-3.8.0-macOS
+          name: Lil-Slam2-3.8.0-macOS-VST3
+          path: assets
+      - uses: actions/download-artifact@v4
+        with:
+          name: Lil-Slam2-3.8.0-macOS-Standalone
           path: assets
       - name: Verify release files before publishing
         run: |
