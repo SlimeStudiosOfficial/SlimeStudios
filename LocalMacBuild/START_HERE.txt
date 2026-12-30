@@ -1,0 +1,44 @@
+LIL SLAM2 LITE 3.8.0 — PRIVATE LOCAL MAC BUILD
+
+1. Extract this ZIP in Downloads.
+2. Close REAPER and other CPU-intensive programs.
+3. Run in Terminal:
+   bash "$HOME/Downloads/LilSlam2_Lite_macOS_Local_Build/Build_Lil_Slam2_Lite_Mac.command"
+
+This builds the exact source archive used for the successful Windows release
+candidate. It retains the selected 4x engine and final Lite product identity.
+The source archive is verified against the Windows-qualified SHA-256.
+No installation, remote Mac runner, GitHub changes, KVR changes, sudo,
+or deletion of prior files. The normal Lil Slam2 is not touched.
+
+It searches for your previous verified v3.8.0 reference PKG and pluginval.
+If the original PKG is unavailable, it stops before the expensive build.
+If you approve one additional official asset download, use the same command
+with --allow-download appended. A local package is preferred and reused.
+For a nonstandard pluginval location, add --pluginval "/path/to/pluginval".
+An existing clean tagged JUCE 8.0.6 checkout is reused if available.
+Otherwise CMake fetches the pinned JUCE source only as needed.
+
+The build is isolated under Downloads/LilSlam2_Lite_macOS_Final_3.8.0.
+Rerunning the same command resumes validated completed steps, using the same
+native build when its verified fingerprint is intact. Compiling two new
+Universal binaries may take time on your Mac. Only the original baseline's
+previous verified 22 cases can be reused; the final 13 Lite cases, native null
+comparison, original 8x tonal guard, state, controls, and pluginval are
+required for the new identity. The timing report records a fresh 256-sample
+matrix and 60-second comparisons. Timing outliers remain unresolved and
+private packages are not represented as a clean performance pass.
+
+When finished, Finder opens a PrivateCandidatePackages directory containing:
+  Lil_Slam2_Lite_3.8.0_macOS_Universal_VST3.pkg
+  Lil_Slam2_Lite_3.8.0_macOS_Universal_Standalone.zip
+  SHA256SUMS.txt
+  QualificationLogs/
+
+The PKG targets only /Library/Audio/Plug-Ins/VST3/Lil Slam2 Lite.vst3.
+The standalone is independently named Lil Slam2 Lite.app.
+Both package contents and signatures are checked by extraction only.
+Ad-hoc signed, not notarized. No real DAW or hardware compatibility claim.
+Try the separate standalone app with your guitar and test the VST3 in
+your DAW before approving the public release. Original and prior test
+editions remain unaffected.

@@ -1,0 +1,8 @@
+Tone renders 48000 Hz stimulus 0/7 complete
+Tone renders 48000 Hz stimulus 1/7 complete
+Tone renders 48000 Hz stimulus 2/7 complete
+Tone renders 48000 Hz stimulus 3/7 complete
+Tone renders 48000 Hz stimulus 4/7 complete
+Tone renders 48000 Hz stimulus 5/7 complete
+Tone renders 48000 Hz stimulus 6/7 complete
+Tone renders 48000 Hz stimulus 7/7 complete

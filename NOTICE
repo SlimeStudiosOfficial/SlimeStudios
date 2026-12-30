@@ -1,0 +1,33 @@
+Lil Slam2 Lite (v3.8.0 engine; 4x release candidate)
+Copyright (C) 2026 Slime Studios
+
+The original Lil Slam2 project is distributed under the GNU Affero General
+Public License, version 3 (AGPL-3.0-only). See LICENSE for the complete terms.
+Third-party components remain subject to their respective licenses and notices.
+
+JUCE 8.0.6: Copyright Raw Material Software / JUCE contributors.
+JUCE modules are available under AGPLv3 or the commercial JUCE license.
+Source and dependency notices: https://github.com/juce-framework/JUCE/tree/8.0.6
+License: https://github.com/juce-framework/JUCE/blob/8.0.6/LICENSE.md
+
+JUCE includes Steinberg VST3 SDK and other third-party modules; see the JUCE
+license and each component's license files in the pinned JUCE source tree.
+VST is a trademark of Steinberg Media Technologies GmbH.
+
+On Windows, the installer includes Microsoft's signed Visual C++ runtime
+redistributable. Microsoft's terms apply separately. No WebView is included.
+https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist
+
+The plugin was originally authored and developed by Slime Studios. Preserve applicable copyright and license notices when redistributing.
+
+Community acknowledgment: Thanks to danimourinho (HLG Audio Labs) for the
+MOD/LV2 fork that inspired the audio performance investigation.
+https://github.com/danimourinho/SlimeStudios-MOD
+The optimized desktop engine was independently implemented from the original
+Slime Studios source; no fork code was incorporated.
+
+Lite additionally acknowledges the fork's lightweight edition as a design reference.
+The private 4x candidate was independently derived from the official source
+and selected by Matt in a blind comparison. No fork code, extra FIR
+shortening beyond the oversampling rate change, or reduced-latency signal
+path was adopted.

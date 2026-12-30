@@ -1,0 +1,1 @@
+PASS PORTABLE_NATIVE_GUARD_MODEL cases=384 samples=27439104 worst_level_abs_db=0.00483036 worst_relative_error_dbr=-34.9252 peak=0.95

@@ -1,0 +1,8 @@
+Alias probe 44100 Hz 73 Hz complete
+Alias probe 44100 Hz 311 Hz complete
+Alias probe 44100 Hz 997 Hz complete
+Alias probe 44100 Hz 1531 Hz complete
+Alias probe 44100 Hz 2573 Hz complete
+Alias probe 44100 Hz 3863 Hz complete
+Alias probe 44100 Hz 5347 Hz complete
+Alias probe 44100 Hz 7163 Hz complete

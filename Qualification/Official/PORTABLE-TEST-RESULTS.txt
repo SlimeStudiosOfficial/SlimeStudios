@@ -1,0 +1,1178 @@
+PASS dsp (9.45s)
+PASS: oversampling impulse latency is 32 samples
+PASS: oversampling DC gain is unity
+Cubic test alias reduction: -98.5589 dB
+PASS: oversampling suppresses test alias by more than 40 dB
+Default RMS: -17.5825 dBFS
+PASS: default output is usable on synthetic DI
+PASS: finite default output at host sample rate
+PASS: finite default output at host sample rate
+PASS: finite default output at host sample rate
+PASS: finite default output at host sample rate
+PASS: silence produces no generated hiss or DC
+PASS: gain changes response at low DI level
+PASS: boost switch changes signal
+PASS: boost gain changes signal
+PASS: bite changes output
+PASS: contour changes voicing with bite
+PASS: contour changes treble response independently of bite
+PASS: bass EQ has substantial range
+PASS: 1 kHz mid EQ has substantial range
+PASS: treble EQ has substantial range
+PASS: presence changes upper response
+PASS: depth changes low response
+PASS: reactive volume has usable range
+PASS: volume changes waveform beyond output level
+PASS: output gain calibrated in dB
+PASS: cabinet switch changes output
+PASS: distortion/preamp mode changes output
+PASS: gate attenuates very quiet input
+PASS: rapid parameter changes remain finite and below sample peak ceiling
+PASS: adjustable gate opens at low threshold and closes at high threshold
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: presence responds in distortion mode
+PASS: depth responds in distortion mode
+PASS: extreme controls remain below sample peak ceiling
+PASS: extreme controls remain below sample peak ceiling
+PASS: extreme controls remain below sample peak ceiling
+PASS: extreme controls remain below sample peak ceiling
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: presence responds in distortion mode
+PASS: depth responds in distortion mode
+PASS: extreme controls remain below sample peak ceiling
+PASS: extreme controls remain below sample peak ceiling
+PASS: extreme controls remain below sample peak ceiling
+PASS: extreme controls remain below sample peak ceiling
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: presence responds in distortion mode
+PASS: depth responds in distortion mode
+PASS: extreme controls remain below sample peak ceiling
+PASS: extreme controls remain below sample peak ceiling
+PASS: extreme controls remain below sample peak ceiling
+PASS: extreme controls remain below sample peak ceiling
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: gate opening threshold within +/-1 dBFS peak
+PASS: presence responds in distortion mode
+PASS: depth responds in distortion mode
+PASS: extreme controls remain below sample peak ceiling
+PASS: extreme controls remain below sample peak ceiling
+PASS: extreme controls remain below sample peak ceiling
+PASS: extreme controls remain below sample peak ceiling
+All DSP checks passed.
+
+
+PASS tuner (1.20s)
+44 harmonic note / sample rate cases and silence passed
+
+
+PASS bass_update (2.11s)
+Extra cabinet EQ at 135 Hz: 1.5 dB, 1 kHz: 0.0476269 dB, 4 kHz: 0.00290405 dB
+16 filter/engine response and bounded-output cases passed
+
+
+PASS clip_visual (2.56s)
+PASS: no blood below full scale
+PASS: single clip produces a modest warning
+PASS: hard sustained clipping builds stronger warning
+PASS: warning fades after clipping stops
+PASS: reset clears telemetry
+PASS: monitor has no effect on engine samples
+PASS: no blood below full scale
+PASS: single clip produces a modest warning
+PASS: hard sustained clipping builds stronger warning
+PASS: warning fades after clipping stops
+PASS: reset clears telemetry
+PASS: monitor has no effect on engine samples
+PASS: no blood below full scale
+PASS: single clip produces a modest warning
+PASS: hard sustained clipping builds stronger warning
+PASS: warning fades after clipping stops
+PASS: reset clears telemetry
+PASS: monitor has no effect on engine samples
+PASS: no blood below full scale
+PASS: single clip produces a modest warning
+PASS: hard sustained clipping builds stronger warning
+PASS: warning fades after clipping stops
+PASS: reset clears telemetry
+PASS: monitor has no effect on engine samples
+PASS: no warning below output protection knee
+PASS: output protection activates warning without input clipping
+PASS: input clip still activates warning
+PASS: real engine output overload triggers blood while protected output stays safe
+PASS: real engine output overload triggers blood while protected output stays safe
+PASS: real engine output overload triggers blood while protected output stays safe
+PASS: real engine output overload triggers blood while protected output stays safe
+PASS: stronger clipping means longer, denser drips
+PASS: drips fully disappear when clipping stops
+All clipping visual tests passed.
+
+
+PASS startup_visual (0.57s)
+PASS: intro dormant until first visible paint
+PASS: blood and scripture begin together
+PASS: subsequent paints do not restart clock
+PASS: last blood frame before four seconds
+PASS: blood clears at four seconds, scripture stays
+PASS: scripture remains after 4.5 seconds
+PASS: exact five-second cutoff and no loop
+PASS: scripture index covers entire intro
+PASS: extended scripture hold preserves approved image
+PASS: extended scripture hold preserves approved image
+PASS: extended scripture hold preserves approved image
+PASS: extended scripture hold preserves approved image
+PASS: extended scripture hold preserves approved image
+PASS: extended scripture hold preserves approved image
+PASS: extended scripture hold preserves approved image
+PASS: extended scripture hold preserves approved image
+PASS: extended scripture hold preserves approved image
+PASS: extended scripture hold preserves approved image
+PASS: extended scripture hold preserves approved image
+PASS: extended scripture hold preserves approved image
+PASS: extended scripture hold preserves approved image
+PASS: extended scripture hold preserves approved image
+PASS: extended scripture hold preserves approved image
+PASS: reopened editor does not replay
+PASS: new plugin instance has own intro
+PASS: closing mid-intro does not replay
+PASS: invalid times rejected
+
+
+PASS historical_scream (3.33s)
+Scream waveform max error 4.44089e-16 at 44100 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 4.44089e-16 at 44100 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 4.44089e-16 at 44100 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 4.44089e-16 at 44100 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 4.44089e-16 at 44100 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 6.66134e-16 at 44100 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 4.44089e-16 at 44100 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 8.88178e-16 at 44100 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+PASS: Scream sweep changes signal with output ceiling intact
+PASS: Scream generates no signal at silence
+Scream waveform max error 4.44089e-16 at 48000 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 4.44089e-16 at 48000 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 4.44089e-16 at 48000 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 4.44089e-16 at 48000 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 6.66134e-16 at 48000 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 4.44089e-16 at 48000 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 4.44089e-16 at 48000 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 4.44089e-16 at 48000 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+PASS: Scream sweep changes signal with output ceiling intact
+PASS: Scream generates no signal at silence
+Scream waveform max error 4.44089e-16 at 96000 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 4.44089e-16 at 96000 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 4.44089e-16 at 96000 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 4.44089e-16 at 96000 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 4.44089e-16 at 96000 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 4.44089e-16 at 96000 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 4.44089e-16 at 96000 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 4.44089e-16 at 96000 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+PASS: Scream sweep changes signal with output ceiling intact
+PASS: Scream generates no signal at silence
+Scream waveform max error 4.44089e-16 at 192000 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 4.44089e-16 at 192000 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 4.44089e-16 at 192000 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 4.44089e-16 at 192000 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 8.88178e-16 at 192000 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 4.44089e-16 at 192000 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 6.66134e-16 at 192000 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+Scream waveform max error 8.88178e-16 at 192000 Hz
+PASS: Scream zero preserves V0.8 pre-output waveform for identical conditioned input
+PASS: Scream sweep changes signal with output ceiling intact
+PASS: Scream generates no signal at silence
+
+
+PASS noise (5.35s)
+44100 Hz gate on/off settled noise dBFS -264.391 / -18.3153 steady difference 1.85391e-06 maximum sample delta 0.357298
+PASS: open gate matches bypass during steady playing
+PASS: closed gate suppresses simulated noise by at least 40 dB
+PASS: hysteresis retains a sustained note below opening threshold
+48000 Hz gate on/off settled noise dBFS -265.518 / -18.3609 steady difference 1.91569e-06 maximum sample delta 0.328413
+PASS: open gate matches bypass during steady playing
+PASS: closed gate suppresses simulated noise by at least 40 dB
+PASS: hysteresis retains a sustained note below opening threshold
+96000 Hz gate on/off settled noise dBFS -267.982 / -18.6328 steady difference 1.71754e-06 maximum sample delta 0.229242
+PASS: open gate matches bypass during steady playing
+PASS: closed gate suppresses simulated noise by at least 40 dB
+PASS: hysteresis retains a sustained note below opening threshold
+192000 Hz gate on/off settled noise dBFS -270.494 / -18.1301 steady difference 1.15459e-06 maximum sample delta 0.145481
+PASS: open gate matches bypass during steady playing
+PASS: closed gate suppresses simulated noise by at least 40 dB
+PASS: hysteresis retains a sustained note below opening threshold
+
+
+PASS historical_headroom (16.21s)
+
+RATE 44100
+Output -21 old/new raw peak dBFS -4.3107 / -22.911 protected -22.911 RMS -33.379 old waveshaped % 0 new gain reduction % 0 raw deviation RMS 0 voice error 2.6645e-15
+PASS: pre-output waveform preserved for identical conditioned input with gate bypassed
+PASS: extreme demo settings have at least 16.9 dB more headroom
+PASS: output is linear at negative output trims for this demo
+Output -12.8 old/new raw peak dBFS 3.8893 / -14.711 protected -14.711 RMS -25.179 old waveshaped % 9.9558 new gain reduction % 0 raw deviation RMS 0 voice error 1.7764e-15
+PASS: pre-output waveform preserved for identical conditioned input with gate bypassed
+PASS: extreme demo settings have at least 16.9 dB more headroom
+PASS: output is linear at negative output trims for this demo
+PASS: turning output up increases loudness
+Output -6 old/new raw peak dBFS 10.689 / -7.9107 protected -7.9107 RMS -18.379 old waveshaped % 26.364 new gain reduction % 0 raw deviation RMS 0 voice error 1.7764e-15
+PASS: pre-output waveform preserved for identical conditioned input with gate bypassed
+PASS: extreme demo settings have at least 16.9 dB more headroom
+PASS: output is linear at negative output trims for this demo
+PASS: turning output up increases loudness
+Output 0 old/new raw peak dBFS 16.689 / -1.9107 protected -2.103 RMS -12.482 old waveshaped % 51.072 new gain reduction % 100 raw deviation RMS 0.0033346 voice error 8.8818e-16
+PASS: pre-output waveform preserved for identical conditioned input with gate bypassed
+PASS: extreme demo settings have at least 16.9 dB more headroom
+PASS: brief peak protection at unity trim does not dominate steady output
+PASS: turning output up increases loudness
+Output 6 old/new raw peak dBFS 22.689 / 4.0893 protected -0.44553 RMS -10.646 old waveshaped % 84.976 new gain reduction % 100 raw deviation RMS 0.18639 voice error 1.7764e-15
+PASS: pre-output waveform preserved for identical conditioned input with gate bypassed
+PASS: extreme demo settings have at least 16.9 dB more headroom
+PASS: real overload still invokes peak protection
+Sustain latch old/new seconds: 1.0874 / 1.277 settled noise dBFS -300 old -300 steady diff 1.7577e-11
+PASS: decaying note retained at least 100 ms longer than V0.11
+PASS: open gate preserves steady note against gate bypass
+PASS: settled low-level noise suppressed
+PASS: rapid control changes remain finite and safe
+
+RATE 48000
+Output -21 old/new raw peak dBFS -4.2727 / -22.873 protected -22.873 RMS -33.39 old waveshaped % 0 new gain reduction % 0 raw deviation RMS 0 voice error 1.7764e-15
+PASS: pre-output waveform preserved for identical conditioned input with gate bypassed
+PASS: extreme demo settings have at least 16.9 dB more headroom
+PASS: output is linear at negative output trims for this demo
+Output -12.8 old/new raw peak dBFS 3.9273 / -14.673 protected -14.673 RMS -25.19 old waveshaped % 9.5739 new gain reduction % 0 raw deviation RMS 0 voice error 1.7764e-15
+PASS: pre-output waveform preserved for identical conditioned input with gate bypassed
+PASS: extreme demo settings have at least 16.9 dB more headroom
+PASS: output is linear at negative output trims for this demo
+PASS: turning output up increases loudness
+Output -6 old/new raw peak dBFS 10.727 / -7.8727 protected -7.8727 RMS -18.39 old waveshaped % 26.628 new gain reduction % 0 raw deviation RMS 0 voice error 1.7764e-15
+PASS: pre-output waveform preserved for identical conditioned input with gate bypassed
+PASS: extreme demo settings have at least 16.9 dB more headroom
+PASS: output is linear at negative output trims for this demo
+PASS: turning output up increases loudness
+Output 0 old/new raw peak dBFS 16.727 / -1.8727 protected -1.9127 RMS -12.503 old waveshaped % 50.078 new gain reduction % 100 raw deviation RMS 0.0036309 voice error 8.8818e-16
+PASS: pre-output waveform preserved for identical conditioned input with gate bypassed
+PASS: extreme demo settings have at least 16.9 dB more headroom
+PASS: brief peak protection at unity trim does not dominate steady output
+PASS: turning output up increases loudness
+Output 6 old/new raw peak dBFS 22.727 / 4.1273 protected -0.44553 RMS -10.815 old waveshaped % 84.446 new gain reduction % 100 raw deviation RMS 0.19135 voice error 1.7764e-15
+PASS: pre-output waveform preserved for identical conditioned input with gate bypassed
+PASS: extreme demo settings have at least 16.9 dB more headroom
+PASS: real overload still invokes peak protection
+Sustain latch old/new seconds: 1.0928 / 1.2762 settled noise dBFS -300 old -300 steady diff 2.8131e-11
+PASS: decaying note retained at least 100 ms longer than V0.11
+PASS: open gate preserves steady note against gate bypass
+PASS: settled low-level noise suppressed
+PASS: rapid control changes remain finite and safe
+
+RATE 96000
+Output -21 old/new raw peak dBFS -4.4369 / -23.037 protected -23.037 RMS -33.468 old waveshaped % 0 new gain reduction % 0 raw deviation RMS 0 voice error 2.6645e-15
+PASS: pre-output waveform preserved for identical conditioned input with gate bypassed
+PASS: extreme demo settings have at least 16.9 dB more headroom
+PASS: output is linear at negative output trims for this demo
+Output -12.8 old/new raw peak dBFS 3.7631 / -14.837 protected -14.837 RMS -25.268 old waveshaped % 9.6776 new gain reduction % 0 raw deviation RMS 0 voice error 1.7764e-15
+PASS: pre-output waveform preserved for identical conditioned input with gate bypassed
+PASS: extreme demo settings have at least 16.9 dB more headroom
+PASS: output is linear at negative output trims for this demo
+PASS: turning output up increases loudness
+Output -6 old/new raw peak dBFS 10.563 / -8.0369 protected -8.0369 RMS -18.468 old waveshaped % 26.538 new gain reduction % 0 raw deviation RMS 0 voice error 1.7764e-15
+PASS: pre-output waveform preserved for identical conditioned input with gate bypassed
+PASS: extreme demo settings have at least 16.9 dB more headroom
+PASS: output is linear at negative output trims for this demo
+PASS: turning output up increases loudness
+Output 0 old/new raw peak dBFS 16.563 / -2.0369 protected -2.0747 RMS -12.578 old waveshaped % 48.226 new gain reduction % 100 raw deviation RMS 0.0035006 voice error 8.8818e-16
+PASS: pre-output waveform preserved for identical conditioned input with gate bypassed
+PASS: extreme demo settings have at least 16.9 dB more headroom
+PASS: brief peak protection at unity trim does not dominate steady output
+PASS: turning output up increases loudness
+Output 6 old/new raw peak dBFS 22.563 / 3.9631 protected -0.44553 RMS -10.792 old waveshaped % 83.9 new gain reduction % 100 raw deviation RMS 0.18625 voice error 1.7764e-15
+PASS: pre-output waveform preserved for identical conditioned input with gate bypassed
+PASS: extreme demo settings have at least 16.9 dB more headroom
+PASS: real overload still invokes peak protection
+Sustain latch old/new seconds: 1.0931 / 1.282 settled noise dBFS -300 old -300 steady diff 9.1377e-11
+PASS: decaying note retained at least 100 ms longer than V0.11
+PASS: open gate preserves steady note against gate bypass
+PASS: settled low-level noise suppressed
+PASS: rapid control changes remain finite and safe
+
+RATE 1.92e+05
+Output -21 old/new raw peak dBFS -4.4187 / -23.019 protected -23.019 RMS -33.492 old waveshaped % 0 new gain reduction % 0 raw deviation RMS 0 voice error 2.6645e-15
+PASS: pre-output waveform preserved for identical conditioned input with gate bypassed
+PASS: extreme demo settings have at least 16.9 dB more headroom
+PASS: output is linear at negative output trims for this demo
+Output -12.8 old/new raw peak dBFS 3.7813 / -14.819 protected -14.819 RMS -25.292 old waveshaped % 9.7398 new gain reduction % 0 raw deviation RMS 0 voice error 1.7764e-15
+PASS: pre-output waveform preserved for identical conditioned input with gate bypassed
+PASS: extreme demo settings have at least 16.9 dB more headroom
+PASS: output is linear at negative output trims for this demo
+PASS: turning output up increases loudness
+Output -6 old/new raw peak dBFS 10.581 / -8.0187 protected -8.0187 RMS -18.492 old waveshaped % 26.441 new gain reduction % 0 raw deviation RMS 0 voice error 1.7764e-15
+PASS: pre-output waveform preserved for identical conditioned input with gate bypassed
+PASS: extreme demo settings have at least 16.9 dB more headroom
+PASS: output is linear at negative output trims for this demo
+PASS: turning output up increases loudness
+Output 0 old/new raw peak dBFS 16.581 / -2.0187 protected -2.0557 RMS -12.58 old waveshaped % 48.118 new gain reduction % 100 raw deviation RMS 0.002794 voice error 8.8818e-16
+PASS: pre-output waveform preserved for identical conditioned input with gate bypassed
+PASS: extreme demo settings have at least 16.9 dB more headroom
+PASS: brief peak protection at unity trim does not dominate steady output
+PASS: turning output up increases loudness
+Output 6 old/new raw peak dBFS 22.581 / 3.9813 protected -0.44553 RMS -10.848 old waveshaped % 83.895 new gain reduction % 100 raw deviation RMS 0.1868 voice error 2.6645e-15
+PASS: pre-output waveform preserved for identical conditioned input with gate bypassed
+PASS: extreme demo settings have at least 16.9 dB more headroom
+PASS: real overload still invokes peak protection
+Sustain latch old/new seconds: 1.0934 / 1.2821 settled noise dBFS -300 old -300 steady diff 2.0365e-10
+PASS: decaying note retained at least 100 ms longer than V0.11
+PASS: open gate preserves steady note against gate bypass
+PASS: settled low-level noise suppressed
+PASS: rapid control changes remain finite and safe
+
+
+PASS historical_input_conditioning (23.28s)
+
+RATE 44100
+PASS: bypass is an exact delayed copy
+Input response 82 Hz -0.0734012 dB
+PASS: fundamental / low harmonics retained
+Input response 440 Hz -0.00989219 dB
+PASS: fundamental / low harmonics retained
+Input response 1000 Hz -0.00059775 dB
+PASS: fundamental / low harmonics retained
+Input response 2000 Hz -0.000964613 dB
+PASS: fundamental / low harmonics retained
+Input response 3200 Hz -0.00321078 dB
+Input response 8000 Hz -24.4366 dB
+Input response 12000 Hz -24.4378 dB
+PASS: upper input hiss band attenuated
+Riff/noise 0 input -1.8 noise-error reduction 3.61472 dB; quiet noise reduction 2.81397 dB; clean level change 2.05853e-06 dB; clean difference relative -77.4832 dB
+PASS: active note noise error improves
+PASS: distortion output level retained at same Input
+Riff/noise 0 input 6 noise-error reduction 3.56621 dB; quiet noise reduction 2.42433 dB; clean level change 3.97298e-07 dB; clean difference relative -73.7967 dB
+PASS: active note noise error improves
+PASS: distortion output level retained at same Input
+Riff/noise 1 input -1.8 noise-error reduction 14.2805 dB; quiet noise reduction 2.51185 dB; clean level change -5.70364e-05 dB; clean difference relative -73.4013 dB
+PASS: active note noise error improves
+PASS: distortion output level retained at same Input
+Riff/noise 1 input 6 noise-error reduction 12.1173 dB; quiet noise reduction 1.20344 dB; clean level change -7.6467e-05 dB; clean difference relative -71.6641 dB
+PASS: active note noise error improves
+PASS: distortion output level retained at same Input
+PASS: legacy cabinet default waveform preserved after latency alignment
+Gate latch until 1.58957 / 1.58957 seconds
+PASS: sustain gate latch unchanged versus V0.12
+
+RATE 48000
+PASS: bypass is an exact delayed copy
+Input response 82 Hz -0.0715229 dB
+PASS: fundamental / low harmonics retained
+Input response 440 Hz -0.0109163 dB
+PASS: fundamental / low harmonics retained
+Input response 1000 Hz -0.0020409 dB
+PASS: fundamental / low harmonics retained
+Input response 2000 Hz -0.0015661 dB
+PASS: fundamental / low harmonics retained
+Input response 3200 Hz -0.00562148 dB
+Input response 8000 Hz -24.4414 dB
+Input response 12000 Hz -24.4368 dB
+PASS: upper input hiss band attenuated
+Riff/noise 0 input -1.8 noise-error reduction 3.54768 dB; quiet noise reduction 2.72221 dB; clean level change 7.07515e-07 dB; clean difference relative -67.7333 dB
+PASS: active note noise error improves
+PASS: distortion output level retained at same Input
+Riff/noise 0 input 6 noise-error reduction 3.52311 dB; quiet noise reduction 2.4022 dB; clean level change 2.75483e-06 dB; clean difference relative -64.4589 dB
+PASS: active note noise error improves
+PASS: distortion output level retained at same Input
+Riff/noise 1 input -1.8 noise-error reduction 12.9426 dB; quiet noise reduction 2.31098 dB; clean level change -0.000255309 dB; clean difference relative -64.2695 dB
+PASS: active note noise error improves
+PASS: distortion output level retained at same Input
+Riff/noise 1 input 6 noise-error reduction 12.1874 dB; quiet noise reduction 0.879746 dB; clean level change -0.000270929 dB; clean difference relative -62.5409 dB
+PASS: active note noise error improves
+PASS: distortion output level retained at same Input
+PASS: legacy cabinet default waveform preserved after latency alignment
+Gate latch until 1.5935 / 1.5935 seconds
+PASS: sustain gate latch unchanged versus V0.12
+
+RATE 96000
+PASS: bypass is an exact delayed copy
+Input response 82 Hz -0.0444557 dB
+PASS: fundamental / low harmonics retained
+Input response 440 Hz 0.0163801 dB
+PASS: fundamental / low harmonics retained
+Input response 1000 Hz -0.000772648 dB
+PASS: fundamental / low harmonics retained
+Input response 2000 Hz -0.00220016 dB
+PASS: fundamental / low harmonics retained
+Input response 3200 Hz -0.620487 dB
+Input response 8000 Hz -24.423 dB
+Input response 12000 Hz -24.4377 dB
+PASS: upper input hiss band attenuated
+Riff/noise 0 input -1.8 noise-error reduction 5.64895 dB; quiet noise reduction 1.01996 dB; clean level change 0.000532756 dB; clean difference relative -23.9097 dB
+PASS: active note noise error improves
+PASS: distortion output level retained at same Input
+Riff/noise 0 input 6 noise-error reduction 5.64761 dB; quiet noise reduction 0.394772 dB; clean level change 0.000168397 dB; clean difference relative -23.7157 dB
+PASS: active note noise error improves
+PASS: distortion output level retained at same Input
+Riff/noise 1 input -1.8 noise-error reduction 18.127 dB; quiet noise reduction 1.62509 dB; clean level change -0.0497816 dB; clean difference relative -19.4017 dB
+PASS: active note noise error improves
+PASS: distortion output level retained at same Input
+Riff/noise 1 input 6 noise-error reduction 15.7011 dB; quiet noise reduction -0.925046 dB; clean level change -0.0601597 dB; clean difference relative -18.1796 dB
+PASS: active note noise error improves
+PASS: distortion output level retained at same Input
+PASS: legacy cabinet default waveform preserved after latency alignment
+Gate latch until 1.58879 / 1.58879 seconds
+PASS: sustain gate latch unchanged versus V0.12
+
+RATE 192000
+PASS: bypass is an exact delayed copy
+Input response 82 Hz -0.0231156 dB
+PASS: fundamental / low harmonics retained
+Input response 440 Hz -0.00745002 dB
+PASS: fundamental / low harmonics retained
+Input response 1000 Hz -0.000809174 dB
+PASS: fundamental / low harmonics retained
+Input response 2000 Hz -0.0897718 dB
+PASS: fundamental / low harmonics retained
+Input response 3200 Hz -0.840537 dB
+Input response 8000 Hz -23.1098 dB
+Input response 12000 Hz -24.4311 dB
+PASS: upper input hiss band attenuated
+Riff/noise 0 input -1.8 noise-error reduction 6.18407 dB; quiet noise reduction -1.75159 dB; clean level change 0.0007066 dB; clean difference relative -21.4714 dB
+PASS: active note noise error improves
+PASS: distortion output level retained at same Input
+Riff/noise 0 input 6 noise-error reduction 6.26866 dB; quiet noise reduction -2.41987 dB; clean level change 0.000485651 dB; clean difference relative -21.3966 dB
+PASS: active note noise error improves
+PASS: distortion output level retained at same Input
+Riff/noise 1 input -1.8 noise-error reduction 18.6685 dB; quiet noise reduction 0.718103 dB; clean level change -0.0705528 dB; clean difference relative -17.1327 dB
+PASS: active note noise error improves
+PASS: distortion output level retained at same Input
+Riff/noise 1 input 6 noise-error reduction 17.2807 dB; quiet noise reduction -2.20563 dB; clean level change -0.0823633 dB; clean difference relative -15.9789 dB
+PASS: active note noise error improves
+PASS: distortion output level retained at same Input
+PASS: legacy cabinet default waveform preserved after latency alignment
+Gate latch until 1.58846 / 1.58846 seconds
+PASS: sustain gate latch unchanged versus V0.12
+
+
+PASS historical_cabinet_voicing (3.71s)
+RATE 44100 Hz; cabinet response old/new dB
+40 -6.17518 / -9.37758
+60 -1.05704 / -2.93344
+82 1.10585 / 0.75122
+115 1.64446 / 2.76943
+285 -2.17394 / -2.50328
+830 -0.548235 / 2.95685
+2300 5.35874 / 4.37449
+4200 2.24477 / -3.33888
+6000 -5.77079 / -9.95048
+8000 -16.9518 / -19.7718
+10000 -27.613 / -29.7095
+PASS: less sub-bass rumble
+PASS: stronger cabinet thump
+PASS: more midrange growl
+PASS: pick attack retained
+PASS: upper fizz attenuated
+Cab off peak difference 0
+PASS: Cab off preserves V0.21 within cross-platform tolerance
+Cab off peak difference 0
+PASS: Cab off preserves V0.21 within cross-platform tolerance
+Cab off peak difference 0
+PASS: Cab off preserves V0.21 within cross-platform tolerance
+Cab off peak difference 0
+PASS: Cab off preserves V0.21 within cross-platform tolerance
+toggle peak 0.525169 RMS 0.100043 max sample step 0.328074
+PASS: usable signal during smoothed cabinet switching
+Silence peak 9.74316e-15
+PASS: cabinet introduces no audible signal at silence
+RATE 48000 Hz; cabinet response old/new dB
+40 -6.17517 / -9.37755
+60 -1.05702 / -2.93342
+82 1.10587 / 0.751244
+115 1.6445 / 2.76947
+285 -2.17356 / -2.50288
+830 -0.544589 / 2.95876
+2300 5.36545 / 4.36896
+4200 2.23042 / -3.34233
+6000 -5.66736 / -9.85917
+8000 -16.5124 / -19.3601
+10000 -26.6642 / -28.7967
+PASS: less sub-bass rumble
+PASS: stronger cabinet thump
+PASS: more midrange growl
+PASS: pick attack retained
+PASS: upper fizz attenuated
+Cab off peak difference 0
+PASS: Cab off preserves V0.21 within cross-platform tolerance
+Cab off peak difference 0
+PASS: Cab off preserves V0.21 within cross-platform tolerance
+Cab off peak difference 0
+PASS: Cab off preserves V0.21 within cross-platform tolerance
+Cab off peak difference 0
+PASS: Cab off preserves V0.21 within cross-platform tolerance
+toggle peak 0.56627 RMS 0.0991907 max sample step 0.311138
+PASS: usable signal during smoothed cabinet switching
+Silence peak 9.74348e-15
+PASS: cabinet introduces no audible signal at silence
+RATE 96000 Hz; cabinet response old/new dB
+40 -6.17512 / -9.37747
+60 -1.05697 / -2.93334
+82 1.10596 / 0.751338
+115 1.64466 / 2.76959
+285 -2.17203 / -2.50123
+830 -0.529725 / 2.96652
+2300 5.3916 / 4.34541
+4200 2.17349 / -3.3551
+6000 -5.27053 / -9.51141
+8000 -14.8847 / -17.8431
+10000 -23.2789 / -25.5595
+PASS: less sub-bass rumble
+PASS: stronger cabinet thump
+PASS: more midrange growl
+PASS: pick attack retained
+PASS: upper fizz attenuated
+Cab off peak difference 0
+PASS: Cab off preserves V0.21 within cross-platform tolerance
+Cab off peak difference 0
+PASS: Cab off preserves V0.21 within cross-platform tolerance
+Cab off peak difference 0
+PASS: Cab off preserves V0.21 within cross-platform tolerance
+Cab off peak difference 0
+PASS: Cab off preserves V0.21 within cross-platform tolerance
+toggle peak 0.701653 RMS 0.0957442 max sample step 0.198217
+PASS: usable signal during smoothed cabinet switching
+Silence peak 9.83798e-15
+PASS: cabinet introduces no audible signal at silence
+RATE 192000 Hz; cabinet response old/new dB
+40 -6.1751 / -9.37745
+60 -1.05696 / -2.93332
+82 1.10598 / 0.751362
+115 1.64471 / 2.76963
+285 -2.17165 / -2.50082
+830 -0.525994 / 2.96845
+2300 5.39785 / 4.33925
+4200 2.1596 / -3.35799
+6000 -5.17677 / -9.42985
+8000 -14.5131 / -17.4988
+10000 -22.5334 / -24.851
+PASS: less sub-bass rumble
+PASS: stronger cabinet thump
+PASS: more midrange growl
+PASS: pick attack retained
+PASS: upper fizz attenuated
+Cab off peak difference 0
+PASS: Cab off preserves V0.21 within cross-platform tolerance
+Cab off peak difference 0
+PASS: Cab off preserves V0.21 within cross-platform tolerance
+Cab off peak difference 0
+PASS: Cab off preserves V0.21 within cross-platform tolerance
+Cab off peak difference 0
+PASS: Cab off preserves V0.21 within cross-platform tolerance
+toggle peak 0.752185 RMS 0.0947767 max sample step 0.0999052
+PASS: usable signal during smoothed cabinet switching
+Silence peak 9.91778e-15
+PASS: cabinet introduces no audible signal at silence
+
+
+PASS historical_forward_voicing (31.43s)
+RATE 44100
+Cab 40 Hz -9.37758 / -9.37746
+Cab 115 Hz 2.76943 / 2.77038
+Cab 830 Hz 2.95685 / 3.00907
+Cab 2300 Hz 4.37449 / 4.80826
+Cab 3200 Hz 2.31069 / 3.30718
+Cab 4200 Hz -3.33888 / -1.20308
+Cab 6000 Hz -9.95048 / -8.31134
+Cab 8000 Hz -19.7718 / -18.1492
+PASS: cabinet low-end thump preserved
+PASS: cabinet 4.2 kHz more open
+PASS: cabinet extreme fizz remains attenuated
+Independent extra Treble 2.42154 Presence 3
+PASS: treble and presence each add independent forward attack
+preset 0 cab 0 attack delta 1.69387 dB SNR delta 0.929649 dB raw peak old/new -15.1495 / -15.044 limited samples 0 upstream error 0
+PASS: synthetic attack increased relative to bass
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+PASS: pre-voicing gain and distortion waveform unchanged
+preset 0 cab 1 attack delta 3.28487 dB SNR delta -0.87575 dB raw peak old/new -10.4642 / -12.1086 limited samples 0 upstream error 0
+PASS: synthetic attack increased relative to bass
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+preset 1 cab 0 attack delta 2.0102 dB SNR delta -0.334165 dB raw peak old/new -11.2319 / -12.8526 limited samples 0 upstream error 0
+PASS: synthetic attack increased relative to bass
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+PASS: pre-voicing gain and distortion waveform unchanged
+preset 1 cab 1 attack delta 4.78202 dB SNR delta -1.42999 dB raw peak old/new -4.54814 / -6.57026 limited samples 0 upstream error 0
+PASS: synthetic attack increased relative to bass
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+PASS: Scream retains audible control range in revised engine
+PASS: output knob retains calibrated 12 dB change below limiter
+PASS: Scream retains audible control range in revised engine
+PASS: output knob retains calibrated 12 dB change below limiter
+PASS: input conditioning and sustain gate identical to V0.22
+PASS: overload limiter still operates during stress test
+PASS: no self-generated hiss on digital silence
+RATE 48000
+Cab 40 Hz -9.37755 / -9.37744
+Cab 115 Hz 2.76947 / 2.77042
+Cab 830 Hz 2.95876 / 3.01125
+Cab 2300 Hz 4.36896 / 4.80536
+Cab 3200 Hz 2.28856 / 3.29118
+Cab 4200 Hz -3.34233 / -1.21034
+Cab 6000 Hz -9.85917 / -8.22994
+Cab 8000 Hz -19.3601 / -17.7551
+PASS: cabinet low-end thump preserved
+PASS: cabinet 4.2 kHz more open
+PASS: cabinet extreme fizz remains attenuated
+Independent extra Treble 2.41898 Presence 3
+PASS: treble and presence each add independent forward attack
+preset 0 cab 0 attack delta 1.69544 dB SNR delta 0.900344 dB raw peak old/new -15.547 / -15.2194 limited samples 0 upstream error 0
+PASS: synthetic attack increased relative to bass
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+PASS: pre-voicing gain and distortion waveform unchanged
+preset 0 cab 1 attack delta 3.28819 dB SNR delta -0.871052 dB raw peak old/new -10.4555 / -12.0922 limited samples 0 upstream error 0
+PASS: synthetic attack increased relative to bass
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+preset 1 cab 0 attack delta 2.01355 dB SNR delta -0.234487 dB raw peak old/new -11.1905 / -12.3866 limited samples 0 upstream error 0
+PASS: synthetic attack increased relative to bass
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+PASS: pre-voicing gain and distortion waveform unchanged
+preset 1 cab 1 attack delta 4.78754 dB SNR delta -1.44125 dB raw peak old/new -4.56067 / -6.46601 limited samples 0 upstream error 0
+PASS: synthetic attack increased relative to bass
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+PASS: Scream retains audible control range in revised engine
+PASS: output knob retains calibrated 12 dB change below limiter
+PASS: Scream retains audible control range in revised engine
+PASS: output knob retains calibrated 12 dB change below limiter
+PASS: input conditioning and sustain gate identical to V0.22
+PASS: overload limiter still operates during stress test
+PASS: no self-generated hiss on digital silence
+RATE 96000
+Cab 40 Hz -9.37747 / -9.37735
+Cab 115 Hz 2.76959 / 2.77056
+Cab 830 Hz 2.96652 / 3.02009
+Cab 2300 Hz 4.34541 / 4.79256
+Cab 3200 Hz 2.19826 / 3.22534
+Cab 4200 Hz -3.3551 / -1.23831
+Cab 6000 Hz -9.51141 / -7.91755
+Cab 8000 Hz -17.8431 / -16.3043
+PASS: cabinet low-end thump preserved
+PASS: cabinet 4.2 kHz more open
+PASS: cabinet extreme fizz remains attenuated
+Independent extra Treble 2.40819 Presence 3
+PASS: treble and presence each add independent forward attack
+preset 0 cab 0 attack delta 1.70272 dB SNR delta 0.547205 dB raw peak old/new -15.3852 / -15.0752 limited samples 0 upstream error 0
+PASS: synthetic attack increased relative to bass
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+PASS: pre-voicing gain and distortion waveform unchanged
+preset 0 cab 1 attack delta 3.301 dB SNR delta -0.608092 dB raw peak old/new -10.6093 / -12.1797 limited samples 0 upstream error 0
+PASS: synthetic attack increased relative to bass
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+preset 1 cab 0 attack delta 2.02992 dB SNR delta -0.0506281 dB raw peak old/new -11.6902 / -12.7525 limited samples 0 upstream error 0
+PASS: synthetic attack increased relative to bass
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+PASS: pre-voicing gain and distortion waveform unchanged
+preset 1 cab 1 attack delta 4.81064 dB SNR delta -1.49273 dB raw peak old/new -4.58771 / -6.38089 limited samples 0 upstream error 0
+PASS: synthetic attack increased relative to bass
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+PASS: Scream retains audible control range in revised engine
+PASS: output knob retains calibrated 12 dB change below limiter
+PASS: Scream retains audible control range in revised engine
+PASS: output knob retains calibrated 12 dB change below limiter
+PASS: input conditioning and sustain gate identical to V0.22
+PASS: overload limiter still operates during stress test
+PASS: no self-generated hiss on digital silence
+RATE 192000
+Cab 40 Hz -9.37745 / -9.37733
+Cab 115 Hz 2.76963 / 2.7706
+Cab 830 Hz 2.96845 / 3.0223
+Cab 2300 Hz 4.33925 / 4.7891
+Cab 3200 Hz 2.17559 / 3.20868
+Cab 4200 Hz -3.35799 / -1.24492
+Cab 6000 Hz -9.42985 / -7.84368
+Cab 8000 Hz -17.4988 / -15.9753
+PASS: cabinet low-end thump preserved
+PASS: cabinet 4.2 kHz more open
+PASS: cabinet extreme fizz remains attenuated
+Independent extra Treble 2.4054 Presence 3
+PASS: treble and presence each add independent forward attack
+preset 0 cab 0 attack delta 1.70384 dB SNR delta 0.183177 dB raw peak old/new -15.4397 / -15.0733 limited samples 0 upstream error 0
+PASS: synthetic attack increased relative to bass
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+PASS: pre-voicing gain and distortion waveform unchanged
+preset 0 cab 1 attack delta 3.30383 dB SNR delta -0.508926 dB raw peak old/new -10.9431 / -12.6627 limited samples 0 upstream error 0
+PASS: synthetic attack increased relative to bass
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+preset 1 cab 0 attack delta 2.0313 dB SNR delta 0.438712 dB raw peak old/new -12.9249 / -12.967 limited samples 0 upstream error 0
+PASS: synthetic attack increased relative to bass
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+PASS: pre-voicing gain and distortion waveform unchanged
+preset 1 cab 1 attack delta 4.81631 dB SNR delta -1.17014 dB raw peak old/new -5.09375 / -7.31037 limited samples 0 upstream error 0
+PASS: synthetic attack increased relative to bass
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+PASS: Scream retains audible control range in revised engine
+PASS: output knob retains calibrated 12 dB change below limiter
+PASS: Scream retains audible control range in revised engine
+PASS: output knob retains calibrated 12 dB change below limiter
+PASS: input conditioning and sustain gate identical to V0.22
+PASS: overload limiter still operates during stress test
+PASS: no self-generated hiss on digital silence
+
+
+PASS song_cab_voicing (20.64s)
+RATE 44100
+Cab 40 Hz -9.37746 / -10.2484
+Cab 115 Hz 2.77038 / 9.80988
+Cab 830 Hz 3.00907 / 0.340247
+Cab 2300 Hz 4.80826 / 1.47122
+Cab 3200 Hz 3.30718 / 2.18719
+Cab 4200 Hz -1.20308 / 0.856685
+Cab 6000 Hz -8.31134 / -3.90239
+Cab 8000 Hz -18.1492 / -11.6451
+PASS: cabinet low-mid thump increased
+PASS: cabinet 4.2 kHz more open
+PASS: cabinet extreme fizz remains attenuated
+Independent extra Treble 2.42154 Presence 3
+PASS: treble and presence each add independent forward attack
+preset 0 cab 0 attack delta 0 dB SNR delta 0 dB raw peak old/new -15.044 / -15.044 limited samples 0 upstream error 0
+PASS: cabinet off attack, noise and peak unchanged
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+PASS: cabinet off waveform unchanged
+preset 0 cab 1 attack delta -7.50309 dB SNR delta 1.52252 dB raw peak old/new -12.1086 / -12.7693 limited samples 0 upstream error 0
+PASS: cabinet on attack balance remains bounded
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+preset 1 cab 0 attack delta 0 dB SNR delta 0 dB raw peak old/new -13.3346 / -13.3346 limited samples 0 upstream error 0
+PASS: cabinet off attack, noise and peak unchanged
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+PASS: cabinet off waveform unchanged
+preset 1 cab 1 attack delta -6.7036 dB SNR delta 1.89382 dB raw peak old/new -6.57026 / -7.01854 limited samples 0 upstream error 0
+PASS: cabinet on attack balance remains bounded
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+PASS: Scream retains audible control range in revised engine
+PASS: output knob retains calibrated 12 dB change below limiter
+PASS: Scream retains audible control range in revised engine
+PASS: output knob retains calibrated 12 dB change below limiter
+PASS: input conditioning and sustain gate identical to V0.24
+PASS: overload limiter still operates during stress test
+PASS: no self-generated hiss on digital silence
+RATE 48000
+Cab 40 Hz -9.37744 / -10.2484
+Cab 115 Hz 2.77042 / 9.80989
+Cab 830 Hz 3.01125 / 0.341172
+Cab 2300 Hz 4.80536 / 1.4737
+Cab 3200 Hz 3.29118 / 2.17613
+Cab 4200 Hz -1.21034 / 0.832171
+Cab 6000 Hz -8.22994 / -3.90541
+Cab 8000 Hz -17.7551 / -11.4142
+PASS: cabinet low-mid thump increased
+PASS: cabinet 4.2 kHz more open
+PASS: cabinet extreme fizz remains attenuated
+Independent extra Treble 2.41898 Presence 3
+PASS: treble and presence each add independent forward attack
+preset 0 cab 0 attack delta 0 dB SNR delta 0 dB raw peak old/new -15.2194 / -15.2194 limited samples 0 upstream error 0
+PASS: cabinet off attack, noise and peak unchanged
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+PASS: cabinet off waveform unchanged
+preset 0 cab 1 attack delta -7.50642 dB SNR delta 1.52741 dB raw peak old/new -12.0922 / -12.7926 limited samples 0 upstream error 0
+PASS: cabinet on attack balance remains bounded
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+preset 1 cab 0 attack delta 0 dB SNR delta 0 dB raw peak old/new -13.3206 / -13.3206 limited samples 0 upstream error 0
+PASS: cabinet off attack, noise and peak unchanged
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+PASS: cabinet off waveform unchanged
+preset 1 cab 1 attack delta -6.71368 dB SNR delta 2.0086 dB raw peak old/new -6.46601 / -6.99486 limited samples 0 upstream error 0
+PASS: cabinet on attack balance remains bounded
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+PASS: Scream retains audible control range in revised engine
+PASS: output knob retains calibrated 12 dB change below limiter
+PASS: Scream retains audible control range in revised engine
+PASS: output knob retains calibrated 12 dB change below limiter
+PASS: input conditioning and sustain gate identical to V0.24
+PASS: overload limiter still operates during stress test
+PASS: no self-generated hiss on digital silence
+RATE 96000
+Cab 40 Hz -9.37735 / -10.2483
+Cab 115 Hz 2.77056 / 9.80994
+Cab 830 Hz 3.02009 / 0.344931
+Cab 2300 Hz 4.79256 / 1.48256
+Cab 3200 Hz 3.22534 / 2.12847
+Cab 4200 Hz -1.23831 / 0.731342
+Cab 6000 Hz -7.91755 / -3.91343
+Cab 8000 Hz -16.3043 / -10.5762
+PASS: cabinet low-mid thump increased
+PASS: cabinet 4.2 kHz more open
+PASS: cabinet extreme fizz remains attenuated
+Independent extra Treble 2.40819 Presence 3
+PASS: treble and presence each add independent forward attack
+preset 0 cab 0 attack delta 0 dB SNR delta 0 dB raw peak old/new -15.0752 / -15.0752 limited samples 0 upstream error 0
+PASS: cabinet off attack, noise and peak unchanged
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+PASS: cabinet off waveform unchanged
+preset 0 cab 1 attack delta -7.52132 dB SNR delta 1.27239 dB raw peak old/new -12.1797 / -12.9701 limited samples 0 upstream error 0
+PASS: cabinet on attack balance remains bounded
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+preset 1 cab 0 attack delta 0 dB SNR delta 0 dB raw peak old/new -13.1733 / -13.1733 limited samples 0 upstream error 0
+PASS: cabinet off attack, noise and peak unchanged
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+PASS: cabinet off waveform unchanged
+preset 1 cab 1 attack delta -6.76108 dB SNR delta 1.80481 dB raw peak old/new -6.38089 / -7.01123 limited samples 0 upstream error 0
+PASS: cabinet on attack balance remains bounded
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+PASS: Scream retains audible control range in revised engine
+PASS: output knob retains calibrated 12 dB change below limiter
+PASS: Scream retains audible control range in revised engine
+PASS: output knob retains calibrated 12 dB change below limiter
+PASS: input conditioning and sustain gate identical to V0.24
+PASS: overload limiter still operates during stress test
+PASS: no self-generated hiss on digital silence
+RATE 192000
+Cab 40 Hz -9.37733 / -10.2482
+Cab 115 Hz 2.7706 / 9.80995
+Cab 830 Hz 3.0223 / 0.345872
+Cab 2300 Hz 4.7891 / 1.48448
+Cab 3200 Hz 3.20868 / 2.1159
+Cab 4200 Hz -1.24492 / 0.705883
+Cab 6000 Hz -7.84368 / -3.91446
+Cab 8000 Hz -15.9753 / -10.3886
+PASS: cabinet low-mid thump increased
+PASS: cabinet 4.2 kHz more open
+PASS: cabinet extreme fizz remains attenuated
+Independent extra Treble 2.4054 Presence 3
+PASS: treble and presence each add independent forward attack
+preset 0 cab 0 attack delta 0 dB SNR delta 0 dB raw peak old/new -15.0733 / -15.0733 limited samples 0 upstream error 0
+PASS: cabinet off attack, noise and peak unchanged
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+PASS: cabinet off waveform unchanged
+preset 0 cab 1 attack delta -7.51895 dB SNR delta 0.995355 dB raw peak old/new -12.6627 / -13.0428 limited samples 0 upstream error 0
+PASS: cabinet on attack balance remains bounded
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+preset 1 cab 0 attack delta 0 dB SNR delta 0 dB raw peak old/new -13.5914 / -13.5914 limited samples 0 upstream error 0
+PASS: cabinet off attack, noise and peak unchanged
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+PASS: cabinet off waveform unchanged
+preset 1 cab 1 attack delta -6.76707 dB SNR delta 1.4007 dB raw peak old/new -7.31037 / -7.47426 limited samples 0 upstream error 0
+PASS: cabinet on attack balance remains bounded
+PASS: relative noise penalty less than 2 dB
+PASS: normal riff headroom remains usable
+PASS: Scream retains audible control range in revised engine
+PASS: output knob retains calibrated 12 dB change below limiter
+PASS: Scream retains audible control range in revised engine
+PASS: output knob retains calibrated 12 dB change below limiter
+PASS: input conditioning and sustain gate identical to V0.24
+PASS: overload limiter still operates during stress test
+PASS: no self-generated hiss on digital silence
+
+
+PASS startup_preset_and_spread (1.70s)
+PASS: all 18 parameter IDs unique
+PASS: nine tone knobs match reference preset
+PASS: switches, safe output and input/threshold defaults
+PASS: six waveform strands reach separate demon-body locations
+PASS: distinct targets do not converge
+PASS: distinct targets do not converge
+PASS: distinct targets do not converge
+PASS: distinct targets do not converge
+PASS: distinct targets do not converge
+PASS: distinct targets do not converge
+PASS: distinct targets do not converge
+PASS: distinct targets do not converge
+PASS: distinct targets do not converge
+PASS: distinct targets do not converge
+PASS: distinct targets do not converge
+PASS: distinct targets do not converge
+PASS: distinct targets do not converge
+PASS: distinct targets do not converge
+PASS: distinct targets do not converge
+PASS: waveform spreads across body before reaching targets
+PASS: waveform spreads across body before reaching targets
+PASS: waveform spreads across body before reaching targets
+PASS: waveform spreads across body before reaching targets
+PASS: vertical body coverage
+PASS: red extraction endpoint unchanged
+Default preset peak at 44100 Hz: -23.2935 dBFS
+Default preset peak at 48000 Hz: -23.2937 dBFS
+Default preset peak at 96000 Hz: -23.2915 dBFS
+Default preset peak at 192000 Hz: -23.2907 dBFS
+PASS: reference startup preset produces bounded signal at four sample rates
+
+
+PASS chugzilla_original_engine_integrity (2.97s)
+44100 Hz cabinet off upstream difference 0 output difference 0
+44100 Hz cabinet on upstream difference 0 output difference 0.00598736
+Filter delta 135/1000/4000 Hz: 1.5 / 0.0476027 / 0.00287883 dB
+48000 Hz cabinet off upstream difference 0 output difference 0
+48000 Hz cabinet on upstream difference 0 output difference 0.0059852
+Filter delta 135/1000/4000 Hz: 1.5 / 0.0476269 / 0.00290405 dB
+96000 Hz cabinet off upstream difference 0 output difference 0
+96000 Hz cabinet on upstream difference 0 output difference 0.00600798
+Filter delta 135/1000/4000 Hz: 1.5 / 0.0477253 / 0.00300716 dB
+192000 Hz cabinet off upstream difference 0 output difference 0
+192000 Hz cabinet on upstream difference 0 output difference 0.00606159
+Filter delta 135/1000/4000 Hz: 1.5 / 0.0477499 / 0.0030331 dB
+Original v0.32 comparison and telemetry isolation passed at four sample rates
+
+
+PASS winter_motion (0.65s)
+PASS idle advances without false destruction
+PASS sustained chugs build avalanche
+PASS high-gain signal not falsely flagged
+PASS independent input warning
+PASS independent output protection warning
+PASS silence settles
+PASS continuous bounded visual motion
+PASS snow idle response
+PASS snow responds to ordinary input without chugs
+PASS snow settles smoothly
+PASS independent idle Christmas flicker
+PASS yeti is completely still at idle
+PASS yeti amplitude increases with raw input
+PASS yeti returns smoothly rather than snapping
+PASS silence and subthreshold input freeze the yeti even with output activity
+
+
+PASS winter_master_stress (1.15s)
+PASS 216000 irregular frames: bounded, continuous snow chambers and finite puppet motion
+PASS idle puppet frozen; smoke independently active
+PASS frame-rate independent response at 60 and 120 Hz
+PASS return to idle after maximum signal
+PASS meter calibration monotonic and full travel
+PASS incandescent lights have bounded brightness changes
+PASS nonfinite telemetry safely ignored
+PASS gate amber settles when suppressing noise
+PASS gate indicator does not snap on one block
+
+
+PASS tone_master_live_path (5.66s)
+44100 preset 0 upstream error 0 old path error 0 peak 0.210357 limited samples 0
+44100 preset 1 upstream error 0 old path error 0 peak 0.152269 limited samples 0
+44100 preset 2 upstream error 0 old path error 0 peak 0.183233 limited samples 0
+48000 preset 0 upstream error 0 old path error 0 peak 0.210274 limited samples 0
+48000 preset 1 upstream error 0 old path error 0 peak 0.151653 limited samples 0
+48000 preset 2 upstream error 0 old path error 0 peak 0.180358 limited samples 0
+96000 preset 0 upstream error 0 old path error 0 peak 0.20881 limited samples 0
+96000 preset 1 upstream error 0 old path error 0 peak 0.150343 limited samples 0
+96000 preset 2 upstream error 0 old path error 0 peak 0.177367 limited samples 0
+192000 preset 0 upstream error 0 old path error 0 peak 0.208698 limited samples 0
+192000 preset 1 upstream error 0 old path error 0 peak 0.150322 limited samples 0
+192000 preset 2 upstream error 0 old path error 0 peak 0.1742 limited samples 0
+16 live-path preset/sample-rate/stress cases passed
+
+
+PASS studio_master_qualification (14.96s)
+mode 0 rate 44100 diff 0 rawdiff 0 peak 0.237 limited 0 next gain 1.000/1.000 next peak 0.137/0.137 sustain error 0
+mode 0 rate 48000 diff 0 rawdiff 0 peak 0.237 limited 0 next gain 1.000/1.000 next peak 0.137/0.137 sustain error 0
+mode 0 rate 96000 diff 0 rawdiff 0 peak 0.235 limited 0 next gain 1.000/1.000 next peak 0.137/0.137 sustain error 0
+mode 0 rate 192000 diff 0 rawdiff 0 peak 0.234 limited 0 next gain 1.000/1.000 next peak 0.137/0.137 sustain error 0
+mode 1 rate 44100 diff 0.240369 rawdiff 0 peak 0.950 limited 35063 next gain 0.956/0.700 next peak 0.950/0.950 sustain error 0
+mode 1 rate 48000 diff 0.239978 rawdiff 0 peak 0.950 limited 38172 next gain 0.956/0.701 next peak 0.950/0.950 sustain error 0
+mode 1 rate 96000 diff 0.242101 rawdiff 0 peak 0.950 limited 76441 next gain 0.958/0.704 next peak 0.950/0.950 sustain error 0
+mode 1 rate 192000 diff 0.24219 rawdiff 0 peak 0.950 limited 152979 next gain 0.959/0.706 next peak 0.950/0.950 sustain error 0
+44100 preset 0 riff and harmonic exact match peak 0.054809
+44100 preset 1 riff and harmonic exact match peak 0.101261
+44100 preset 2 riff and harmonic exact match peak 0.088293
+44100 actual bass knob -12/+12 range 19.886 dB
+48000 preset 0 riff and harmonic exact match peak 0.054654
+48000 preset 1 riff and harmonic exact match peak 0.101019
+48000 preset 2 riff and harmonic exact match peak 0.088422
+48000 actual bass knob -12/+12 range 19.889 dB
+96000 preset 0 riff and harmonic exact match peak 0.054546
+96000 preset 1 riff and harmonic exact match peak 0.101003
+96000 preset 2 riff and harmonic exact match peak 0.088195
+96000 actual bass knob -12/+12 range 19.956 dB
+192000 preset 0 riff and harmonic exact match peak 0.054432
+192000 preset 1 riff and harmonic exact match peak 0.100933
+192000 preset 2 riff and harmonic exact match peak 0.088212
+192000 actual bass knob -12/+12 range 20.015 dB
+Studio qualification passed across four sample rates.
+
+
+PASS studio_compressor (2.72s)
+44100 Hz | OFF rms=-33.3174 pk=-24.0286 crest=9.28883 dB | ON rms=-33.1708 pk=-24.2303 crest=8.94057 dB | maxGR=3.35687 dB (norm=0.372985)
+48000 Hz | OFF rms=-33.3235 pk=-24.0829 crest=9.24059 dB | ON rms=-33.1736 pk=-24.2498 crest=8.92379 dB | maxGR=3.35372 dB (norm=0.372635)
+96000 Hz | OFF rms=-33.334 pk=-24.0731 crest=9.26091 dB | ON rms=-33.1754 pk=-24.2957 crest=8.87968 dB | maxGR=3.33807 dB (norm=0.370897)
+192000 Hz | OFF rms=-33.3467 pk=-24.0692 crest=9.27749 dB | ON rms=-33.1815 pk=-24.3144 crest=8.86704 dB | maxGR=3.32505 dB (norm=0.369449)
+PASS: studio compressor delivers 2-10 dB GR, matched loudness, and tightened crest across 4 sample rates
+Mid-gain dynamic spread (soft vs loud): OFF=5.54329 dB -> ON=1.79266 dB
+PASS: studio compressor measurably evens out soft vs loud playing dynamics
+Live toggle max sample delta: 0.00384873 | final compGr=0
+PASS: clickless live OFF->ON->OFF toggle verified
+
+
+PASS performance_combined (40.41s)
+PASS tanh dense grid max abs error 3.3306690738754696e-16
+PASS 44100 Hz case 0: 25578 samples, -215.61 dB null, max abs 6.23454066e-12
+PASS 44100 Hz case 1: 25578 samples, -216.99 dB null, max abs 9.61765112e-11
+PASS 44100 Hz case 2: 25578 samples, -213.78 dB null, max abs 3.32396499e-10
+PASS 44100 Hz case 3: 25578 samples, -230.26 dB null, max abs 3.80170071e-14
+PASS 44100 Hz case 4: 25578 samples, -216.26 dB null, max abs 7.89774149e-12
+PASS 44100 Hz case 5: 25578 samples, -215.23 dB null, max abs 6.84238777e-12
+PASS 44100 Hz case 6: 25578 samples, -232.57 dB null, max abs 1.92340854e-16
+PASS 44100 Hz case 7: 25578 samples, -219.03 dB null, max abs 4.48351859e-12
+PASS 44100 Hz case 8: 62622 samples, -214.14 dB null, max abs 8.12639678e-11
+PASS 44100 Hz case 9: 62622 samples, -214.05 dB null, max abs 8.21590573e-11
+PASS 48000 Hz case 0: 27839 samples, -214.57 dB null, max abs 1.1232508e-11
+PASS 48000 Hz case 1: 27839 samples, -213.88 dB null, max abs 5.21870325e-11
+PASS 48000 Hz case 2: 27839 samples, -208.50 dB null, max abs 5.32547451e-10
+PASS 48000 Hz case 3: 27839 samples, -228.48 dB null, max abs 5.31675398e-14
+PASS 48000 Hz case 4: 27839 samples, -215.22 dB null, max abs 9.15282433e-12
+PASS 48000 Hz case 5: 27839 samples, -214.99 dB null, max abs 7.89938254e-12
+PASS 48000 Hz case 6: 27839 samples, -231.25 dB null, max abs 1.24141149e-16
+PASS 48000 Hz case 7: 27839 samples, -214.82 dB null, max abs 1.61244906e-11
+PASS 48000 Hz case 8: 68160 samples, -210.59 dB null, max abs 5.5031496e-10
+PASS 48000 Hz case 9: 68160 samples, -209.71 dB null, max abs 6.03084971e-10
+PASS 96000 Hz case 0: 55679 samples, -206.35 dB null, max abs 1.61973386e-11
+PASS 96000 Hz case 1: 55679 samples, -208.22 dB null, max abs 8.64003591e-11
+PASS 96000 Hz case 2: 55679 samples, -200.59 dB null, max abs 1.63991193e-09
+PASS 96000 Hz case 3: 55679 samples, -219.82 dB null, max abs 1.50341545e-13
+PASS 96000 Hz case 4: 55679 samples, -207.32 dB null, max abs 2.82460236e-11
+PASS 96000 Hz case 5: 55679 samples, -206.79 dB null, max abs 1.59673871e-11
+PASS 96000 Hz case 6: 55679 samples, -221.53 dB null, max abs 5.12831016e-16
+PASS 96000 Hz case 7: 55679 samples, -206.24 dB null, max abs 3.71476391e-11
+PASS 96000 Hz case 8: 136320 samples, -205.28 dB null, max abs 2.72726849e-10
+PASS 96000 Hz case 9: 136320 samples, -205.05 dB null, max abs 2.82996258e-10
+PASS 192000 Hz case 0: 111359 samples, -198.59 dB null, max abs 4.97818314e-11
+PASS 192000 Hz case 1: 111359 samples, -197.69 dB null, max abs 6.47621623e-10
+PASS 192000 Hz case 2: 111359 samples, -191.05 dB null, max abs 6.01372369e-09
+PASS 192000 Hz case 3: 111359 samples, -210.79 dB null, max abs 4.38272682e-13
+PASS 192000 Hz case 4: 111359 samples, -196.91 dB null, max abs 6.05603762e-11
+PASS 192000 Hz case 5: 111359 samples, -198.07 dB null, max abs 6.56895094e-11
+PASS 192000 Hz case 6: 111359 samples, -214.42 dB null, max abs 9.77980853e-16
+PASS 192000 Hz case 7: 111359 samples, -197.69 dB null, max abs 5.23969761e-11
+PASS 192000 Hz case 8: 272640 samples, -193.81 dB null, max abs 7.76128217e-10
+PASS 192000 Hz case 9: 272640 samples, -194.07 dB null, max abs 7.75493197e-10
+TOTAL combined: 2843124 samples, 2834585 double differences, 9652 float differences; null -195.70 dB, max abs 6.0137236856938614e-09, max telemetry 3.5437737189170093e-08
+PASS routing: 11200 blocks, 4832592 output samples, max float error 5.96046448e-08 (mixed layouts, NaN/Inf, automation, telemetry)
+
+
+PASS performance_exact (46.43s)
+PASS tanh dense grid max abs error 3.3306690738754696e-16
+PASS 44100 Hz case 0: 25578 samples, -312.56 dB null, max abs 0
+PASS 44100 Hz case 1: 25578 samples, -332.58 dB null, max abs 0
+PASS 44100 Hz case 2: 25578 samples, -335.96 dB null, max abs 0
+PASS 44100 Hz case 3: 25578 samples, -294.14 dB null, max abs 0
+PASS 44100 Hz case 4: 25578 samples, -312.15 dB null, max abs 0
+PASS 44100 Hz case 5: 25578 samples, -312.51 dB null, max abs 0
+PASS 44100 Hz case 6: 25578 samples, -244.71 dB null, max abs 0
+PASS 44100 Hz case 7: 25578 samples, -315.97 dB null, max abs 0
+PASS 44100 Hz case 8: 62622 samples, -333.87 dB null, max abs 0
+PASS 44100 Hz case 9: 62622 samples, -333.80 dB null, max abs 0
+PASS 48000 Hz case 0: 27839 samples, -312.92 dB null, max abs 0
+PASS 48000 Hz case 1: 27839 samples, -332.95 dB null, max abs 0
+PASS 48000 Hz case 2: 27839 samples, -336.34 dB null, max abs 0
+PASS 48000 Hz case 3: 27839 samples, -294.51 dB null, max abs 0
+PASS 48000 Hz case 4: 27839 samples, -312.52 dB null, max abs 0
+PASS 48000 Hz case 5: 27839 samples, -312.88 dB null, max abs 0
+PASS 48000 Hz case 6: 27839 samples, -245.08 dB null, max abs 0
+PASS 48000 Hz case 7: 27839 samples, -316.34 dB null, max abs 0
+PASS 48000 Hz case 8: 68160 samples, -334.26 dB null, max abs 0
+PASS 48000 Hz case 9: 68160 samples, -334.19 dB null, max abs 0
+PASS 96000 Hz case 0: 55679 samples, -315.94 dB null, max abs 0
+PASS 96000 Hz case 1: 55679 samples, -335.96 dB null, max abs 0
+PASS 96000 Hz case 2: 55679 samples, -339.38 dB null, max abs 0
+PASS 96000 Hz case 3: 55679 samples, -297.53 dB null, max abs 0
+PASS 96000 Hz case 4: 55679 samples, -315.54 dB null, max abs 0
+PASS 96000 Hz case 5: 55679 samples, -315.89 dB null, max abs 0
+PASS 96000 Hz case 6: 55679 samples, -248.12 dB null, max abs 0
+PASS 96000 Hz case 7: 55679 samples, -319.35 dB null, max abs 0
+PASS 96000 Hz case 8: 136320 samples, -337.36 dB null, max abs 0
+PASS 96000 Hz case 9: 136320 samples, -337.26 dB null, max abs 0
+PASS 192000 Hz case 0: 111359 samples, -318.95 dB null, max abs 0
+PASS 192000 Hz case 1: 111359 samples, -338.98 dB null, max abs 0
+PASS 192000 Hz case 2: 111359 samples, -342.41 dB null, max abs 0
+PASS 192000 Hz case 3: 111359 samples, -300.56 dB null, max abs 0
+PASS 192000 Hz case 4: 111359 samples, -318.56 dB null, max abs 0
+PASS 192000 Hz case 5: 111359 samples, -318.90 dB null, max abs 0
+PASS 192000 Hz case 6: 111359 samples, -251.13 dB null, max abs 0
+PASS 192000 Hz case 7: 111359 samples, -322.37 dB null, max abs 0
+PASS 192000 Hz case 8: 272640 samples, -340.39 dB null, max abs 0
+PASS 192000 Hz case 9: 272640 samples, -340.26 dB null, max abs 0
+TOTAL exact: 2843124 samples, 0 double differences, 0 float differences; null -349.69 dB, max abs 0, max telemetry 0
+PASS routing: 11200 blocks, 4832592 output samples, max float error 0 (mixed layouts, NaN/Inf, automation, telemetry)
+
+
+PASS release_defaults (2.16s)
+PASS 44100 Hz, center-knob peak 0.0859772, max deviation 6.80671e-13
+PASS 48000 Hz, center-knob peak 0.0859729, max deviation 5.75519e-13
+PASS 96000 Hz, center-knob peak 0.0859742, max deviation 2.02804e-12
+PASS 192000 Hz, center-knob peak 0.0859897, max deviation 6.15409e-12
+
+
+22/22 passed

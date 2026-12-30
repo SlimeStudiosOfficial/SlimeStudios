@@ -1,0 +1,15 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.join(__dirname,'..');
+const source = fs.readFileSync(path.join(root,'Assets','lil_slam2_ui.html'),'utf8');
+const match = source.match(/const KNOBS = (\[[\s\S]*?\]);/);
+assert.ok(match,'knob definitions missing');
+const knobs = Function('return '+match[1])();
+assert.equal(knobs.length,10);
+for(const k of knobs) assert.equal(k.def,(k.min+k.max)/2,'default must be physical midpoint: '+k.id);
+assert.match(source,/const presetState = \{\s*list: \[\],\s*selected: '',\s*dirty: false/);
+assert.ok(source.includes("(presetState.selected || 'NO PRESET')"));
+const native=fs.readFileSync(path.join(root,'Source','Plugin.cpp'),'utf8');
+assert.equal((native.match(/purepreset::startupValue\(id\)/g)||[]).length,2);
+console.log('PASS: all 10 visible knobs centered; no preset selected; native processor uses fresh defaults.');

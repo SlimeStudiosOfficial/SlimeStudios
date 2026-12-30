@@ -1,0 +1,3 @@
+Exact state quiet at 11.392 s
+Exact state quiet at 46.2933 s
+PASS 90 seconds, 4320000 samples exact (production4 vs selected4 vs raw4), 4x/6x finite & protected, peak 0.95, exact tail reentry events 2, times 11.392, 46.2933

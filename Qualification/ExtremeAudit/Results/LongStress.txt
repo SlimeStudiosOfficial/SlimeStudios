@@ -1,0 +1,3 @@
+Exact state quiet at 11.0506 s
+Exact state quiet at 46.336 s
+PASS 90 seconds, 4320000 samples exact (8x), 4x/6x finite & protected, peak 0.95, exact tail reentry events 2, times 11.0506, 46.336

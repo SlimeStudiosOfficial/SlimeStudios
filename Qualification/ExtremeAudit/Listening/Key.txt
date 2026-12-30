@@ -1,0 +1,5 @@
+Blind A = optimized 4x
+Blind B = official 8x
+Blind C = optimized 6x
+
+Listen first; no mastering/normalization applied. All use the same synthetic guitar-like inputs.

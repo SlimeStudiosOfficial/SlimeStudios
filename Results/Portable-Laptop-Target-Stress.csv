@@ -1,0 +1,6 @@
+Sustained synthetic guitar / chug, silence and automation: mono input -> stereo output. Offline callbacks, no device or UI.
+rate,buffer,seconds,blocks,peak,mean_wall_budget_percent,p99_wall_budget_percent,wall_overruns,thread_cpu_overruns,p99_thread_cpu_budget_percent,max_difference
+44100,128,30,10335,0.95,6.95878,16.4222,0,0,16.4307,0
+44100,256,30,5167,0.95,7.30615,15.5529,9,9,15.5791,0
+48000,128,30,11250,0.95,7.24992,15.6774,2,2,15.7177,0
+48000,256,30,5625,0.95,7.44094,14.9081,5,5,14.9239,0

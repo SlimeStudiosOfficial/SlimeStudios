@@ -1,0 +1,1 @@
+PASS FROZEN_BLIND_A rate=192000 cases=64 samples=14745600 delta=0

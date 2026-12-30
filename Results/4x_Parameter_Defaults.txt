@@ -1,0 +1,1 @@
+PASS 18 original parameter IDs/defaults, continuous midpoint defaults, no Studio Comp, fixed cabinet path

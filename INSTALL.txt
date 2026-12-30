@@ -1,0 +1,23 @@
+LIL SLAM2 LITE — PRIVATE 3.8.0 RELEASE CANDIDATE
+
+For Windows, close your DAW. Run the Windows x64 VST3 installer, or extract the
+manual ZIP and copy the complete "Lil Slam2 Lite.vst3" bundle to
+C:\Program Files\Common Files\VST3. If a same-name previous Lite prototype
+exists, back it up before installing; do not overwrite an unknown bundle.
+Do not remove the regular "Lil Slam2.vst3". Rescan the DAW plugins.
+
+The installer includes the Microsoft signature-verified Visual C++ x64 runtime.
+The installer itself is unsigned. Manual users can obtain the runtime directly:
+https://aka.ms/vs/17/release/vc_redist.x64.exe
+
+Use mono guitar input, 44.1 or 48 kHz, and 256 samples as the initial buffer.
+Private candidate only; see QualificationStatus.json for any unresolved
+timing flags. No public compatibility guarantees.
+
+On macOS, eventual standalone and VST3 packages will be built locally on the
+Mac, not by this Windows workflow. No Mac files are generated here.
+
+The release-candidate preset bank is "Lil Slam2 Lite 4x Release"; copy existing
+presets manually if desired, never move/delete the originals. No compressor-on
+preset is silently accepted. Full source and the LICENSE/NOTICE accompany the
+project under AGPL-3.0-only.

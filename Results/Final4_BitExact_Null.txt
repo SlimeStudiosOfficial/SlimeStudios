@@ -1,0 +1,6 @@
+PASS 44100 Hz: 2314072 samples, 13610 blocks, exact bits, peak 0.95
+PASS 48000 Hz: 2519040 samples, 14780 blocks, exact bits, peak 0.95
+PASS 96000 Hz: 5038656 samples, 29540 blocks, exact bits, peak 0.95
+PASS 192000 Hz: 10078464 samples, 59070 blocks, exact bits, peak 0.95
+PASS 240 configurations, 19950232 sample comparisons, 117000 blocks, maximum difference 0 (digital null versus independent raw4 control)
+Engine state bytes (official8/candidate4): 12808/11656

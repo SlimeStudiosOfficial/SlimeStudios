@@ -1,0 +1,1 @@
+PASS rate=96000 cases=180 samples_8x=7670784 samples_4x_opt_vs_raw=7670784 blocks=42540 peak=0.95 max_difference=0

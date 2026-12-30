@@ -1,0 +1,9 @@
+The exact same 8 segments appear in each blind WAV. Each is 1.2 s with 0.28 s gap.
+1. normal_plucks / centered
+2. drop_A_chugs / max_bass_chug
+3. pinch_harmonics / max_bright_gain
+4. multi_string_IMD / max_treble_mid
+5. drop_A_chugs / max_bright_gain
+6. gate_steps / rapid_automation
+7. pinch_harmonics / historic_reference
+8. noise_IMD / max_treble_mid
