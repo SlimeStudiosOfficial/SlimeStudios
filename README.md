@@ -34,7 +34,7 @@ Use the installers for the simplest setup. Rescan VST3 plug-ins in your DAW afte
 |---|---|---|
 | Windows 10/11 x64 | VST3 installer | [Lite Windows installer (.exe)](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/download/v3.8.0-lite/Lil_Slam2_Lite_3.8.0_Windows_x64_VST3_Setup.exe) |
 | macOS 11+ (Intel & Apple Silicon) | Universal VST3 installer | [Lite Mac VST3 (.pkg)](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/download/v3.8.0-lite/Lil_Slam2_Lite_3.8.0_macOS_Universal_VST3.pkg) |
-| macOS 11+ (Intel & Apple Silicon) | Universal standalone | [Lite standalone ZIP](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/download/v3.8.0-lite/Lil_Slam2_Lite_3.8.0_macOS_Universal_Standalone.zip) |
+| macOS 11+ (Intel & Apple Silicon) | Universal standalone | [Lite standalone ZIP](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/download/v3.8.0-lite/Lil_Slam2_Lite_3.8.0_macOS_Universal_Standalone_IconFix.zip) |
 | Windows 10/11 x64 | Manual VST3 bundle | [Lite manual ZIP](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/download/v3.8.0-lite/Lil_Slam2_Lite_3.8.0_Windows_x64_VST3_Manual.zip) |
 | Developers | Exact corresponding source | [Lite source ZIP](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/download/v3.8.0-lite/Lil_Slam2_Lite_ReleaseCandidate_Source.zip) |
 
