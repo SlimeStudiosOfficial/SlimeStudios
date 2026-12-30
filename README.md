@@ -25,6 +25,22 @@ v3.8.0 is a full-quality audio processing performance update. The 8× oversampli
 
 Use the installers for the simplest setup. Rescan VST3 plug-ins in your DAW afterward. The macOS standalone application runs without a DAW; extract it and move it to Applications.
 
+<!-- LIL-SLAM2-LITE-DOWNLOADS-BEGIN -->
+### Lil Slam2 Lite — lighter edition
+
+**[Download Lil Slam2 Lite 3.8.0](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/tag/v3.8.0-lite)** — a separate, free edition designed for lower processing demands, using a static native amplifier interface and 4× oversampling. The original 8× Lil Slam2 remains available above. Both can coexist with separate settings and presets.
+
+| Platform | Format | Download |
+|---|---|---|
+| Windows 10/11 x64 | VST3 installer | [Lite Windows installer (.exe)](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/download/v3.8.0-lite/Lil_Slam2_Lite_3.8.0_Windows_x64_VST3_Setup.exe) |
+| macOS 11+ (Intel & Apple Silicon) | Universal VST3 installer | [Lite Mac VST3 (.pkg)](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/download/v3.8.0-lite/Lil_Slam2_Lite_3.8.0_macOS_Universal_VST3.pkg) |
+| macOS 11+ (Intel & Apple Silicon) | Universal standalone | [Lite standalone ZIP](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/download/v3.8.0-lite/Lil_Slam2_Lite_3.8.0_macOS_Universal_Standalone.zip) |
+| Windows 10/11 x64 | Manual VST3 bundle | [Lite manual ZIP](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/download/v3.8.0-lite/Lil_Slam2_Lite_3.8.0_Windows_x64_VST3_Manual.zip) |
+| Developers | Exact corresponding source | [Lite source ZIP](https://github.com/SlimeStudiosOfficial/SlimeStudios/releases/download/v3.8.0-lite/Lil_Slam2_Lite_ReleaseCandidate_Source.zip) |
+
+The Lite release page contains its own SHA-256 checksums and testing notes. Performance depends on the host and hardware.
+<!-- LIL-SLAM2-LITE-DOWNLOADS-END -->
+
 ### Download verification
 
 The release includes SHA-256 checksums for the downloads. The Windows installer is not Authenticode-signed; the macOS packages are not Developer ID-signed or notarized (Mac binaries have ad-hoc signatures). Operating-system warnings are therefore possible. Check your download against the published checksum and verify its provenance before opening. Matching checksums do not certify that software is safe.
